@@ -9,6 +9,27 @@
 		},
 		"copycat_table": {
 			"textures": "textures/blocks/iron_block"
+		},
+		"printer_smelter": {
+			"textures": "textures/blocks/printer/smelter.png"
+		},
+		"printer_smelter_lit": {
+			"textures": "textures/blocks/printer/smelter_lit.png"
+		},
+		"printer_tank": {
+			"textures": "textures/blocks/printer/tank.png"
+		},
+		"printer_tank_molten": {
+			"textures": "textures/blocks/printer/tank_molten.png"
+		},
+		"printer_machine": {
+			"textures": "textures/blocks/printer/printer.png"
+		},
+		"printer_machine_active": {
+			"textures": "textures/blocks/printer/printer_active.png"
+		},
+		"printer_booster": {
+			"textures": "textures/blocks/printer/booster.png"
 		}
 	}
 }

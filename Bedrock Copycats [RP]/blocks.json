@@ -1,5 +1,17 @@
 {
 	"format_version": "1.21.0",
+	"cc:copycat_smelter": {
+		"sound": "stone"
+	},
+	"cc:molten_tank": {
+		"sound": "copper"
+	},
+	"cc:copycat_printer": {
+		"sound": "copper"
+	},
+	"cc:printer_booster": {
+		"sound": "copper"
+	},
 	"cc:copycat_bars": {
 		"sound": "copper"
 	},
