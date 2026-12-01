@@ -3,8 +3,9 @@ import { onStartup } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
 import { getShapeId } from "../core/registry.js";
 import { WRENCH_ID } from "../config.js";
+import { registerNeighborHandler } from "./connections.js";
 
-function checkInWall(block) {
+export function checkInWall(block) {
   try {
     const dim = block.dimension;
     const loc = block.location;
@@ -67,4 +68,15 @@ const FenceGateComponent = {
 
 onStartup((e) => {
   e.blockComponentRegistry.registerCustomComponent("cc:fence_gate", FenceGateComponent);
+});
+
+registerNeighborHandler("cc:copycat_fence_gate", (block) => {
+  try {
+    const want = checkInWall(block);
+    if (block.permutation.getState("cc:in_wall") !== want) {
+      block.setPermutation(block.permutation.withState("cc:in_wall", want));
+    }
+  } catch (e) {
+    console.warn(`[copycat] gate update failed: ${e}`);
+  }
 });

@@ -24,15 +24,6 @@ tile.cc:copycat_pressure_plate.name=Copycat Pressure Plate
 tile.cc:copycat_step.name=Copycat Step
 tile.cc:copycat_vertical_slab.name=Copycat Vertical Slab
 tile.cc:copycat_wall.name=Copycat Wall
-tile.cc:copycat_smelter.name=Copycat Smelter
-tile.cc:molten_tank.name=Molten Copper Tank
-tile.cc:copycat_printer.name=Copycat 3D Printer
-tile.cc:printer_booster.name=Printer Overclocker Coil
-item.cc:copper_nugget=Copper Nugget
-item.cc:nozzle_iron=Iron Printer Nozzle
-item.cc:nozzle_gold=Gold Printer Nozzle
-item.cc:nozzle_diamond=Diamond Printer Nozzle
-item.cc:nozzle_netherite=Netherite Printer Nozzle
 
 ## BEGIN GENERATED (datagen) - do not edit between these markers
 tile.cc:copycat_bars__amethyst_block_0.name=Copycat Bars

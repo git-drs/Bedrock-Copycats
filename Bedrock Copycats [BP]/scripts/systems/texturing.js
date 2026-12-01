@@ -35,6 +35,9 @@ function consumeHeldItem(player, expectedTypeId) {
 
 /** @returns {boolean} true if the interaction was handled */
 export function handleTexturing({ player, block, item, cancel }) {
+  // Sneak-click lets the player place blocks against a copycat instead of texturing it.
+  if (player.isSneaking) return false;
+
   // If the block is already textured, do not texture it again
   if (!isBaseShape(block.typeId) || isVariant(block.typeId)) {
     if (!ALLOW_RETEXTURE) return false;

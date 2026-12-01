@@ -5,8 +5,6 @@ import { playSound } from "../core/sound.js";
 import { getShapeId } from "../core/registry.js";
 import { WRENCH_ID } from "../config.js";
 
-const breakingDoorGuard = new Set();
-
 export function getDoorSibling(block) {
   try {
     const half = block.permutation.getState("cc:half");
@@ -93,12 +91,6 @@ world.afterEvents.playerBreakBlock.subscribe((event) => {
   const shape = getShapeId(brokenBlockPermutation.type.id);
   if (shape !== "cc:copycat_door") return;
 
-  const key = `${block.location.x},${block.location.y},${block.location.z}`;
-  if (breakingDoorGuard.has(key)) {
-    breakingDoorGuard.delete(key);
-    return;
-  }
-
   const half = brokenBlockPermutation.getState("cc:half");
   const siblingLoc = {
     x: block.location.x,
@@ -106,18 +98,16 @@ world.afterEvents.playerBreakBlock.subscribe((event) => {
     z: block.location.z
   };
 
-  const siblingKey = `${siblingLoc.x},${siblingLoc.y},${siblingLoc.z}`;
-  breakingDoorGuard.add(siblingKey);
-
+  // setBlockType does not fire playerBreakBlock, so removing the sibling cannot recurse into this handler.
   try {
     const sibling = dimension.getBlock(siblingLoc);
     if (sibling && getShapeId(sibling.typeId) === "cc:copycat_door") {
-      sibling.setPermutation(sibling.permutation.withState("cc:half", "lower")); // avoid recursion
       dimension.setBlockType(siblingLoc, "minecraft:air");
     }
   } catch {}
 
-  // If upper half was broken in Survival, spawn the door drop
+  // The upper half has an empty loot table (see the door's permutations), so the single door drop
+  // comes from the loot table on a lower break, or from here on an upper break.
   if (half === "upper") {
     try {
       if (!player?.getGameMode || player.getGameMode() !== "creative") {

@@ -184,6 +184,12 @@
 						]
 					}
 				}
+			},
+			{
+				"condition": "q.block_state('cc:half') == 'upper'",
+				"components": {
+					"minecraft:loot": "loot_tables/blocks/copycat_door_upper.json"
+				}
 			}
 		]
 	}

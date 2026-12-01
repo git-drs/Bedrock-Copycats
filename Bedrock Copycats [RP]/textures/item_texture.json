@@ -4,21 +4,6 @@
 	"texture_data": {
 		"wrench": {
 			"textures": "textures/items/wrench.png"
-		},
-		"copper_nugget": {
-			"textures": "textures/items/copper_nugget.png"
-		},
-		"nozzle_iron": {
-			"textures": "textures/items/nozzle_iron.png"
-		},
-		"nozzle_gold": {
-			"textures": "textures/items/nozzle_gold.png"
-		},
-		"nozzle_diamond": {
-			"textures": "textures/items/nozzle_diamond.png"
-		},
-		"nozzle_netherite": {
-			"textures": "textures/items/nozzle_netherite.png"
 		}
 	}
 }
