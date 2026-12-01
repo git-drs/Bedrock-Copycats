@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.70",
+	"format_version": "1.21.120",
 	"minecraft:block": {
 		"description": {
 			"identifier": "cc:copycat_wall",
@@ -71,7 +71,16 @@
 			"minecraft:destructible_by_explosion": {
 				"explosion_resistance": 30
 			},
-			"minecraft:loot": "loot_tables/blocks/copycat_wall.json"
+			"minecraft:loot": "loot_tables/blocks/copycat_wall.json",
+			"minecraft:item_visual": {
+				"geometry": "geometry.copycat_wall_straight_post",
+				"material_instances": {
+					"*": {
+						"texture": "copycat_base",
+						"render_method": "alpha_test"
+					}
+				}
+			}
 		},
 		"permutations": [
 			{

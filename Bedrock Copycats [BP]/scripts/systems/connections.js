@@ -222,7 +222,9 @@ export function calculateStairShape(block) {
     if (frontBlock && isAnyStair(frontBlock) && getStairHalf(frontBlock) === half) {
       const frontFacing = getStairFacing(frontBlock);
       if (isPerpendicular(frontFacing, facing) && canTakeShape(dimension, loc, facing, half, DIRECTIONS_OPPOSITE[frontFacing])) {
-        return frontFacing === CLOCKWISE[facing] ? "outer_left" : "outer_right";
+        const isClockwise = frontFacing === CLOCKWISE[facing];
+        const isLeft = half === "top" ? !isClockwise : isClockwise;
+        return isLeft ? "outer_left" : "outer_right";
       }
     }
   } catch (_) {}
@@ -234,7 +236,9 @@ export function calculateStairShape(block) {
     if (backBlock && isAnyStair(backBlock) && getStairHalf(backBlock) === half) {
       const backFacing = getStairFacing(backBlock);
       if (isPerpendicular(backFacing, facing) && canTakeShape(dimension, loc, facing, half, backFacing)) {
-        return backFacing === CLOCKWISE[facing] ? "inner_left" : "inner_right";
+        const isClockwise = backFacing === CLOCKWISE[facing];
+        const isLeft = half === "top" ? !isClockwise : isClockwise;
+        return isLeft ? "inner_left" : "inner_right";
       }
     }
   } catch (_) {}
@@ -256,6 +260,55 @@ export function updateStairConnections(block) {
 }
 
 registerNeighborHandler("cc:copycat_stair", updateStairConnections);
+
+function breakWithLoot(block) {
+  const { x, y, z } = block.location;
+  const dim = block.dimension;
+  dim.runCommand(`setblock ${x} ${y} ${z} air destroy`);
+  system.run(() => refreshAround(dim, { x, y, z }));
+}
+
+function hasSupport(block, dir, allowHangables = false) {
+  const sup = neighborAt(block, dir);
+  if (!sup || sup.isAir || sup.isLiquid) return false;
+  if (isSturdy(sup)) return true;
+  return allowHangables && (safeHasTag(sup, "fences") || safeHasTag(sup, "walls") || sup.typeId.includes("chain"));
+}
+
+registerNeighborHandler("cc:copycat_ladder", (block) => {
+  const face = block.permutation.getState("minecraft:block_face");
+  const supportDir = face ? DIRECTIONS_OPPOSITE[face] : block.permutation.getState("minecraft:cardinal_direction");
+  if (supportDir && !hasSupport(block, supportDir)) breakWithLoot(block);
+});
+
+registerNeighborHandler("cc:copycat_button", (block) => {
+  const facing = block.permutation.getState("cc:facing");
+  const supportDir = facing?.startsWith("up_") ? "down" : facing?.startsWith("down_") ? "up" : DIRECTIONS_OPPOSITE[facing];
+  if (supportDir && !hasSupport(block, supportDir)) breakWithLoot(block);
+});
+
+registerNeighborHandler("cc:copycat_lantern", (block) => {
+  const hanging = Boolean(block.permutation.getState("cc:hanging"));
+  if (!hasSupport(block, hanging ? "up" : "down", hanging)) breakWithLoot(block);
+});
+
+registerNeighborHandler("cc:copycat_pressure_plate", (block) => {
+  if (!hasSupport(block, "down")) breakWithLoot(block);
+});
+
+registerNeighborHandler("cc:copycat_door", (block) => {
+  const half = block.permutation.getState("cc:half");
+  if (half === "upper") {
+    const below = neighborAt(block, "down");
+    if (!below || getShapeId(below.typeId) !== "cc:copycat_door" || below.permutation.getState("cc:half") !== "lower") {
+      block.setType("minecraft:air");
+    }
+    return;
+  }
+  const above = neighborAt(block, "up");
+  const hasUpper = above && getShapeId(above.typeId) === "cc:copycat_door" && above.permutation.getState("cc:half") === "upper";
+  if (!hasSupport(block, "down") || !hasUpper) breakWithLoot(block);
+});
 
 const handlerContext = { DIRECTIONS, DIRECTIONS_OPPOSITE, CLOCKWISE, neighborAt, isSturdy, safeHasTag };
 

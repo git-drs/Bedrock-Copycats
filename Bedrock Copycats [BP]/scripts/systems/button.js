@@ -1,4 +1,4 @@
-// systems/button.js - placement facing + press for copycat button (30-tick release via minecraft:tick)
+// systems/button.js - placement facing + press for copycat button (20-tick release via minecraft:tick)
 import { onStartup } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
 
@@ -25,7 +25,7 @@ const ButtonComponent = {
       if (block.permutation.getState("cc:powered")) return;
       block.setPermutation(block.permutation.withState("cc:powered", true));
       playSound(dimension, block.location, { sound: "power.on", volume: 0.8, pitch: 0.6 });
-      // The 30-tick (1.5 s) release is a one-shot `minecraft:tick` on the powered permutations, so it
+      // The 20-tick (1.0 s) release is a one-shot `minecraft:tick` on the powered permutations, so it
       // survives a world reload (a runTimeout would be lost and leave the button stuck pressed).
     } catch (e) {
       console.warn(`[copycat] button onPlayerInteract failed: ${e}`);

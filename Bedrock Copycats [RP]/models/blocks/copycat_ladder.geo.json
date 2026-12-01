@@ -32,7 +32,7 @@
 							"size": [
 								2,
 								16,
-								2
+								3
 							],
 							"uv": {
 								"north": {
@@ -53,7 +53,7 @@
 										0
 									],
 									"uv_size": [
-										2,
+										3,
 										16
 									],
 									"material_instance": "west",
@@ -76,7 +76,7 @@
 										0
 									],
 									"uv_size": [
-										2,
+										3,
 										16
 									],
 									"material_instance": "east",
@@ -89,7 +89,7 @@
 									],
 									"uv_size": [
 										2,
-										2
+										3
 									],
 									"material_instance": "up"
 								},
@@ -100,7 +100,7 @@
 									],
 									"uv_size": [
 										2,
-										2
+										3
 									],
 									"material_instance": "down"
 								}
@@ -115,7 +115,7 @@
 							"size": [
 								2,
 								16,
-								2
+								3
 							],
 							"uv": {
 								"north": {
@@ -135,7 +135,7 @@
 										0
 									],
 									"uv_size": [
-										2,
+										3,
 										16
 									],
 									"material_instance": "west",
@@ -158,7 +158,7 @@
 										0
 									],
 									"uv_size": [
-										2,
+										3,
 										16
 									],
 									"material_instance": "east",
@@ -171,7 +171,7 @@
 									],
 									"uv_size": [
 										2,
-										2
+										3
 									],
 									"material_instance": "up"
 								},
@@ -182,7 +182,7 @@
 									],
 									"uv_size": [
 										2,
-										2
+										3
 									],
 									"material_instance": "down"
 								}
@@ -197,7 +197,7 @@
 							"size": [
 								14,
 								2,
-								1.8
+								2.8
 							],
 							"uv": {
 								"north": {
@@ -213,11 +213,11 @@
 								},
 								"west": {
 									"uv": [
-										14.2,
+										13.2,
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "west"
@@ -239,7 +239,7 @@
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "east"
@@ -251,7 +251,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "up"
 								},
@@ -262,7 +262,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "down"
 								}
@@ -277,7 +277,7 @@
 							"size": [
 								14,
 								2,
-								1.8
+								2.8
 							],
 							"uv": {
 								"north": {
@@ -293,11 +293,11 @@
 								},
 								"west": {
 									"uv": [
-										14.2,
+										13.2,
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "west"
@@ -319,7 +319,7 @@
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "east"
@@ -331,7 +331,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "up"
 								},
@@ -342,7 +342,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "down"
 								}
@@ -357,7 +357,7 @@
 							"size": [
 								14,
 								2,
-								1.8
+								2.8
 							],
 							"uv": {
 								"north": {
@@ -373,11 +373,11 @@
 								},
 								"west": {
 									"uv": [
-										14.2,
+										13.2,
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "west"
@@ -399,7 +399,7 @@
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "east"
@@ -411,7 +411,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "up"
 								},
@@ -422,7 +422,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "down"
 								}
@@ -437,7 +437,7 @@
 							"size": [
 								14,
 								2,
-								1.8
+								2.8
 							],
 							"uv": {
 								"north": {
@@ -453,11 +453,11 @@
 								},
 								"west": {
 									"uv": [
-										14.2,
+										13.2,
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "west"
@@ -479,7 +479,7 @@
 										0
 									],
 									"uv_size": [
-										1.8,
+										2.8,
 										2
 									],
 									"material_instance": "east"
@@ -491,7 +491,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "up"
 								},
@@ -502,7 +502,7 @@
 									],
 									"uv_size": [
 										14,
-										1.8
+										2.8
 									],
 									"material_instance": "down"
 								}

@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.70",
+	"format_version": "1.21.120",
 	"minecraft:block": {
 		"description": {
 			"identifier": "cc:copycat_pressure_plate",
@@ -50,6 +50,10 @@
 			"minecraft:redstone_conductivity": {
 				"redstone_conductor": true
 			},
+			"minecraft:redstone_producer": {
+				"power": 0,
+				"strongly_powered_face": "down"
+			},
 			"minecraft:destructible_by_mining": {
 				"seconds_to_destroy": 1.5
 			},
@@ -57,6 +61,15 @@
 				"explosion_resistance": 5
 			},
 			"minecraft:loot": "loot_tables/blocks/copycat_pressure_plate.json",
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"up"
+						]
+					}
+				]
+			},
 			"minecraft:custom_components": [
 				"cc:pressure_plate"
 			]
@@ -91,6 +104,10 @@
 							0.5,
 							14
 						]
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "down"
 					},
 					"minecraft:tick": {
 						"interval_range": [
