@@ -45,13 +45,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -127,6 +131,10 @@
 						"west": {
 							"texture": "dried_kelp_block_side_a",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -161,6 +169,10 @@
 						},
 						"west": {
 							"texture": "hayblock_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -199,6 +211,10 @@
 						"west": {
 							"texture": "mycelium_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -234,6 +250,10 @@
 						"west": {
 							"texture": "target_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -268,6 +288,10 @@
 						},
 						"west": {
 							"texture": "flattened_tnt_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

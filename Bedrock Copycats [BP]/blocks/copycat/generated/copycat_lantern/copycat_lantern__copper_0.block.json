@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "chiseled_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "copper_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -136,6 +148,10 @@
 						"*": {
 							"texture": "cut_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +162,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "exposed_chiseled_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -158,6 +178,10 @@
 						"*": {
 							"texture": "exposed_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -168,6 +192,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "exposed_cut_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -180,6 +208,10 @@
 						"*": {
 							"texture": "oxidized_chiseled_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -190,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "oxidized_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -202,6 +238,10 @@
 						"*": {
 							"texture": "oxidized_cut_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -212,6 +252,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "chiseled_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -224,6 +268,10 @@
 						"*": {
 							"texture": "copper_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -234,6 +282,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cut_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -246,6 +298,10 @@
 						"*": {
 							"texture": "exposed_chiseled_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -256,6 +312,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "exposed_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -268,6 +328,10 @@
 						"*": {
 							"texture": "exposed_cut_copper",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -278,6 +342,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "oxidized_chiseled_copper",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

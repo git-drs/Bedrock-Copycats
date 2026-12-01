@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "chiseled_polished_blackstone",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -148,6 +156,10 @@
 						},
 						"west": {
 							"texture": "chiseled_quartz_block_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -186,6 +198,10 @@
 						"west": {
 							"texture": "chiseled_red_sandstone",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -223,6 +239,10 @@
 						"west": {
 							"texture": "chiseled_sandstone",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -233,6 +253,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "chiseled_stone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -245,6 +269,10 @@
 						"*": {
 							"texture": "chorus_flower",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -255,6 +283,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "coal_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -267,6 +299,10 @@
 						"*": {
 							"texture": "coal_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -277,6 +313,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cobblestone",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -289,6 +329,10 @@
 						"*": {
 							"texture": "copper_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -300,6 +344,10 @@
 						"*": {
 							"texture": "cracked_polished_blackstone_bricks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -310,6 +358,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cracked_stone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -346,6 +398,10 @@
 						"west": {
 							"texture": "crafter_west",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -358,9 +414,13 @@
 							"texture": "crying_obsidian",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
-					"minecraft:light_emission": 10
+					"minecraft:light_emission": 15
 				}
 			},
 			{
@@ -395,6 +455,10 @@
 						},
 						"west": {
 							"texture": "cut_red_sandstone",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -432,6 +496,10 @@
 						},
 						"west": {
 							"texture": "cut_sandstone",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

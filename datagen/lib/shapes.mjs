@@ -27,9 +27,11 @@ export async function loadShapes({ cfg, bpDir, overrides, log }) {
     const enabled = (t) => traits[t]?.enabled_states ?? [];
 
     const instances = comps["minecraft:material_instances"];
-    const instList = instances && typeof instances === "object" ? Object.values(instances) : [];
-    const texturable = instList.length > 0 && instList.every((i) => i.texture === cfg.blocks.baseTexture);
-    const defaultRender = instList[0]?.render_method ?? "opaque";
+    // "*" decides whether a shape can be textured. Other instances with their own texture (e.g. the lantern's
+    // glow) are "fixed": every variant keeps them unchanged.
+    const main = instances?.["*"];
+    const texturable = main?.texture === cfg.blocks.baseTexture;
+    const defaultRender = main?.render_method ?? "opaque";
 
     const rotate = enabled("minecraft:placement_direction").includes("minecraft:cardinal_direction") || states.includes("minecraft:cardinal_direction");
     const position = enabled("minecraft:placement_position").includes("minecraft:vertical_half") || states.includes("minecraft:vertical_half") || states.includes("cc:position");

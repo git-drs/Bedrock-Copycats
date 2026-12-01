@@ -48,13 +48,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -139,6 +143,10 @@
 							"texture": "acacia_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "default_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -183,6 +191,10 @@
 							"texture": "birch_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "birch_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -227,6 +239,10 @@
 							"texture": "big_oak_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "default_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -271,6 +287,10 @@
 							"texture": "jungle_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "default_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -283,6 +303,10 @@
 							"texture": "mangrove_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "default_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -327,6 +351,10 @@
 							"texture": "oak_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "default_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -337,6 +365,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "pale_oak_leaves",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -382,6 +414,10 @@
 							"texture": "spruce_leaves",
 							"render_method": "alpha_test",
 							"tint_method": "evergreen_foliage"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}

@@ -47,6 +47,6 @@ export const CONNECTION_RULES = {
   "cc:copycat_wall": {
     rule: "blacklist",
     tag: "walls",
-    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "grass"],
+    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "grass", "pane"],
   },
 };

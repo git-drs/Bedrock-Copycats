@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "cyan_concrete",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cyan_glazed_terracotta",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -136,6 +148,10 @@
 						"*": {
 							"texture": "cyan_shulker_box",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +162,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "dark_prismarine",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -158,6 +178,10 @@
 						"*": {
 							"texture": "dead_brain_coral_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -168,6 +192,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "dead_bubble_coral_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -180,6 +208,10 @@
 						"*": {
 							"texture": "dead_fire_coral_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -190,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "dead_horn_coral_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -202,6 +238,10 @@
 						"*": {
 							"texture": "dead_tube_coral_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -212,6 +252,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "build_deny",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -224,6 +268,10 @@
 						"*": {
 							"texture": "diamond_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -234,6 +282,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "diorite",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -270,6 +322,10 @@
 						"west": {
 							"texture": "dispenser_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -281,9 +337,13 @@
 						"*": {
 							"texture": "dragon_egg",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
-					"minecraft:light_emission": 1
+					"minecraft:light_emission": 15
 				}
 			},
 			{
@@ -317,6 +377,10 @@
 						"west": {
 							"texture": "dropper_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -327,6 +391,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "emerald_ore",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

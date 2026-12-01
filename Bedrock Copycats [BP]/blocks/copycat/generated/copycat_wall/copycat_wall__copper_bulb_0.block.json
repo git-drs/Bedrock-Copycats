@@ -114,7 +114,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:south_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:east_connected') && !q.block_state('cc:west_connected')",
+				"condition": "!q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && !q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -153,7 +153,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:east_connected') && !q.block_state('cc:west_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:south_connected')",
+				"condition": "!q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && !q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -192,7 +192,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:west_connected') && !q.block_state('cc:east_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:south_connected')",
+				"condition": "!q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -263,7 +263,39 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && !q.block_state('cc:wall_post')",
+				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && !q.block_state('cc:west_connected') && q.block_state('cc:wall_post')",
+				"components": {
+					"minecraft:collision_box": {
+						"origin": [
+							-4,
+							0,
+							-8
+						],
+						"size": [
+							8,
+							24,
+							16
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-4,
+							0,
+							-8
+						],
+						"size": [
+							8,
+							16,
+							16
+						]
+					},
+					"minecraft:geometry": {
+						"identifier": "geometry.copycat_wall_straight_post"
+					}
+				}
+			},
+			{
+				"condition": "!q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:wall_post')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -302,39 +334,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && !q.block_state('cc:west_connected') && q.block_state('cc:wall_post')",
-				"components": {
-					"minecraft:collision_box": {
-						"origin": [
-							-4,
-							0,
-							-8
-						],
-						"size": [
-							8,
-							24,
-							16
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-4,
-							0,
-							-8
-						],
-						"size": [
-							8,
-							16,
-							16
-						]
-					},
-					"minecraft:geometry": {
-						"identifier": "geometry.copycat_wall_straight_post"
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:wall_post')",
+				"condition": "!q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && q.block_state('cc:wall_post')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -373,7 +373,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:south_connected') && !q.block_state('cc:east_connected')",
+				"condition": "q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && !q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:collision_box": {
 						"origin": [
@@ -405,46 +405,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:east_connected') && !q.block_state('cc:south_connected') && !q.block_state('cc:west_connected')",
-				"components": {
-					"minecraft:transformation": {
-						"rotation": [
-							0,
-							270,
-							0
-						]
-					},
-					"minecraft:collision_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
-							24,
-							12
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
-							16,
-							12
-						]
-					},
-					"minecraft:geometry": {
-						"identifier": "geometry.copycat_wall_side2"
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:south_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:east_connected')",
+				"condition": "q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -483,7 +444,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && !q.block_state('cc:north_connected') && !q.block_state('cc:west_connected')",
+				"condition": "!q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -522,8 +483,15 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:east_connected')",
+				"condition": "!q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && !q.block_state('cc:west_connected')",
 				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							270,
+							0
+						]
+					},
 					"minecraft:collision_box": {
 						"origin": [
 							-8,
@@ -533,7 +501,7 @@
 						"size": [
 							12,
 							24,
-							16
+							12
 						]
 					},
 					"minecraft:selection_box": {
@@ -545,7 +513,117 @@
 						"size": [
 							12,
 							16,
-							16
+							12
+						]
+					},
+					"minecraft:geometry": {
+						"identifier": "geometry.copycat_wall_side2"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('cc:north_connected') && !q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
+				"components": {
+					"minecraft:collision_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							24,
+							12
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							12
+						]
+					},
+					"minecraft:geometry": {
+						"identifier": "geometry.copycat_wall_tee"
+					}
+				}
+			},
+			{
+				"condition": "!q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					},
+					"minecraft:collision_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							24,
+							12
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							12
+						]
+					},
+					"minecraft:geometry": {
+						"identifier": "geometry.copycat_wall_tee"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:south_connected') && !q.block_state('cc:east_connected') && q.block_state('cc:west_connected')",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					},
+					"minecraft:collision_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							24,
+							12
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							12
 						]
 					},
 					"minecraft:geometry": {
@@ -559,45 +637,6 @@
 					"minecraft:transformation": {
 						"rotation": [
 							0,
-							180,
-							0
-						]
-					},
-					"minecraft:collision_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
-							24,
-							16
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
-							16,
-							16
-						]
-					},
-					"minecraft:geometry": {
-						"identifier": "geometry.copycat_wall_tee"
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:north_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:south_connected')",
-				"components": {
-					"minecraft:transformation": {
-						"rotation": [
-							0,
 							270,
 							0
 						]
@@ -609,9 +648,9 @@
 							-8
 						],
 						"size": [
-							12,
+							16,
 							24,
-							16
+							12
 						]
 					},
 					"minecraft:selection_box": {
@@ -621,48 +660,9 @@
 							-8
 						],
 						"size": [
-							12,
 							16,
-							16
-						]
-					},
-					"minecraft:geometry": {
-						"identifier": "geometry.copycat_wall_tee"
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:south_connected') && q.block_state('cc:east_connected') && q.block_state('cc:west_connected') && !q.block_state('cc:north_connected')",
-				"components": {
-					"minecraft:transformation": {
-						"rotation": [
-							0,
-							90,
-							0
-						]
-					},
-					"minecraft:collision_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
-							24,
-							16
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							12,
 							16,
-							16
+							12
 						]
 					},
 					"minecraft:geometry": {

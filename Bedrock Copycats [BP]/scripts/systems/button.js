@@ -4,7 +4,24 @@ import { onStartup } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
 import { getShapeId } from "../core/registry.js";
 
+/** Pick cc:facing from the clicked face; floor and ceiling buttons also follow where the player looks. */
+function facingFor(face, yaw) {
+  const side = String(face).toLowerCase();
+  if (side !== "up" && side !== "down") return side;
+  const turned = Math.abs(yaw) > 45 && Math.abs(yaw) < 135; // looking east or west
+  return `${side}_${turned ? "ew" : "ns"}`;
+}
+
 const ButtonComponent = {
+  beforeOnPlayerPlace(event) {
+    try {
+      const yaw = event.player?.getRotation().y ?? 0;
+      event.permutationToPlace = event.permutationToPlace.withState("cc:facing", facingFor(event.face, yaw));
+    } catch (e) {
+      console.warn(`[copycat] button placement failed: ${e}`);
+    }
+  },
+
   onPlayerInteract({ block, dimension }) {
     try {
       if (block.permutation.getState("cc:powered")) return;

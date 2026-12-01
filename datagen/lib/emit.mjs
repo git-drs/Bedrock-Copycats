@@ -44,7 +44,11 @@ export function buildVariantBlock({ cfg, shape, group, materialsByName }) {
   desc.states = { ...(desc.states ?? {}), [state]: stateValues };
 
   block.components = block.components ?? {};
-  block.components["minecraft:material_instances"] = { "*": { texture: cfg.blocks.baseTexture, render_method: render } };
+  // Instances that don't use the base texture stay as authored; only the render method follows the variant.
+  const fixed = Object.entries(block.components["minecraft:material_instances"] ?? {}).filter(([, i]) => i.texture !== cfg.blocks.baseTexture);
+  const withFixed = (instances) => ({ ...instances, ...Object.fromEntries(fixed.map(([name, i]) => [name, { ...i, render_method: render }])) });
+  const baseLight = block.components["minecraft:light_emission"] ?? 0;
+  block.components["minecraft:material_instances"] = withFixed({ "*": { texture: cfg.blocks.baseTexture, render_method: render } });
   block.components["minecraft:loot"] = shape.lootPath;
 
   const perms = block.permutations ?? [];
@@ -53,10 +57,11 @@ export function buildVariantBlock({ cfg, shape, group, materialsByName }) {
     const components = {};
     const m = materialsByName.get(value);
     if (retired.has(value) || !m) {
-      components["minecraft:material_instances"] = { "*": { texture: cfg.blocks.baseTexture, render_method: render } };
+      components["minecraft:material_instances"] = withFixed({ "*": { texture: cfg.blocks.baseTexture, render_method: render } });
     } else {
-      components["minecraft:material_instances"] = instancesFor(m, render);
-      if (m.light > 0) components["minecraft:light_emission"] = m.light;
+      components["minecraft:material_instances"] = withFixed(instancesFor(m, render));
+      // never dim a shape that already glows (lantern) when the material emits less light
+      if (m.light > 0) components["minecraft:light_emission"] = Math.max(m.light, baseLight);
     }
     perms.push({ condition: `q.block_state('${state}') == '${value}'`, components });
   }

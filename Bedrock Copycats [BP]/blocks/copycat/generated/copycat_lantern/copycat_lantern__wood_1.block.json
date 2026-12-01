@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -138,6 +142,10 @@
 						"west": {
 							"texture": "jukebox_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -173,6 +181,10 @@
 						"west": {
 							"texture": "jungle_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -184,6 +196,10 @@
 						"*": {
 							"texture": "jungle_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -194,6 +210,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "jungle_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -229,6 +249,10 @@
 						},
 						"west": {
 							"texture": "pumpkin_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					},
@@ -266,6 +290,10 @@
 						"west": {
 							"texture": "loom_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -301,6 +329,10 @@
 						"west": {
 							"texture": "mangrove_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -312,6 +344,10 @@
 						"*": {
 							"texture": "mangrove_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -322,6 +358,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "mangrove_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -358,6 +398,10 @@
 						"west": {
 							"texture": "melon_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -393,6 +437,10 @@
 						"west": {
 							"texture": "mushroom_stem_west",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -403,6 +451,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "noteblock",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -439,6 +491,10 @@
 						"west": {
 							"texture": "oak_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -450,6 +506,10 @@
 						"*": {
 							"texture": "oak_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -460,6 +520,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "oak_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -495,6 +559,10 @@
 						},
 						"west": {
 							"texture": "pale_oak_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

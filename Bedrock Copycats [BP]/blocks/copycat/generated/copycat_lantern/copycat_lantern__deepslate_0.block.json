@@ -53,13 +53,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -111,6 +115,10 @@
 						"*": {
 							"texture": "cobbled_deepslate",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -148,6 +156,10 @@
 						"west": {
 							"texture": "deepslate",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -158,6 +170,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "deepslate_coal_ore",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -170,6 +186,10 @@
 						"*": {
 							"texture": "deepslate_copper_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -180,6 +200,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "deepslate_diamond_ore",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -192,6 +216,10 @@
 						"*": {
 							"texture": "deepslate_emerald_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -202,6 +230,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "deepslate_gold_ore",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -214,6 +246,10 @@
 						"*": {
 							"texture": "deepslate_iron_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -225,6 +261,10 @@
 						"*": {
 							"texture": "deepslate_lapis_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -235,6 +275,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "deepslate_redstone_ore",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -273,6 +317,10 @@
 						"west": {
 							"texture": "deepslate",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -283,6 +331,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "polished_deepslate",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -318,6 +370,10 @@
 						},
 						"west": {
 							"texture": "reinforced_deepslate_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

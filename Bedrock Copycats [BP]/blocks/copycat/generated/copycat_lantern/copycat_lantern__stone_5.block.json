@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "magenta_glazed_terracotta",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "magenta_shulker_box",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -137,9 +149,13 @@
 							"texture": "magma",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
-					"minecraft:light_emission": 3
+					"minecraft:light_emission": 15
 				}
 			},
 			{
@@ -148,6 +164,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cobblestone_mossy",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -159,6 +179,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "mossy_stone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -172,6 +196,10 @@
 							"texture": "obsidian",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -182,6 +210,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "orange_concrete",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -194,6 +226,10 @@
 						"*": {
 							"texture": "orange_glazed_terracotta",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -204,6 +240,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "orange_shulker_box",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -216,6 +256,10 @@
 						"*": {
 							"texture": "pink_concrete",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -227,6 +271,10 @@
 						"*": {
 							"texture": "pink_glazed_terracotta",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -237,6 +285,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "pink_shulker_box",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -273,6 +325,10 @@
 						"west": {
 							"texture": "piston_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -283,6 +339,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "polished_andesite",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -295,6 +355,10 @@
 						"*": {
 							"texture": "polished_blackstone",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -305,6 +369,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "polished_blackstone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
