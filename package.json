@@ -3,6 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"build": "node datagen/run.mjs",
 		"datagen": "node datagen/run.mjs",
 		"datagen:check": "node datagen/run.mjs --check",
 		"datagen:watch": "node datagen/run.mjs --watch",
