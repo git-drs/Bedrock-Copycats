@@ -981,7 +981,7 @@ export const REGISTRY = {
 		"baseSound": "copper",
 		"collisionDataVersion": "1.26.60",
 		"engineVersion": "1.26.60",
-		"fingerprint": "d96aa76eaeb0d66e",
+		"fingerprint": "de87ab7326985e92",
 		"generator": 1,
 		"separator": "__",
 		"stateName": "cc:material"

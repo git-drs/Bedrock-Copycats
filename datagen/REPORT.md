@@ -1,9 +1,9 @@
 # datagen report
 
 - Minecraft snapshot: **1.26.60** (collision data 1.26.60)
-- Fingerprint: `d96aa76eaeb0d66e`
+- Fingerprint: `de87ab7326985e92`
 - Materials: 450 | groups: 87 | texturable shapes: 24 | generated blocks: 2088
-- Last run: 0 created, 88 updated, 0 removed, 2014 unchanged
+- Last run: 0 created, 1 updated, 0 removed, 2101 unchanged
 - Supplemented from overrides.json: sea_lantern
 
 ## Skipped vanilla blocks
