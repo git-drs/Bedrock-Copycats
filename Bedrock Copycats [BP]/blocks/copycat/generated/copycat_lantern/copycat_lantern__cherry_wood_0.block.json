@@ -45,13 +45,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -127,6 +131,10 @@
 						"west": {
 							"texture": "cherry_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -138,6 +146,10 @@
 						"*": {
 							"texture": "cherry_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -148,6 +160,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cherry_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -184,6 +200,10 @@
 						"west": {
 							"texture": "stripped_cherry_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -194,6 +214,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_cherry_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

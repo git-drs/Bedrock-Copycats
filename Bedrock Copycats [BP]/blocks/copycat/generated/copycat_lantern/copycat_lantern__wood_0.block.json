@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -138,6 +142,10 @@
 						"west": {
 							"texture": "acacia_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -149,6 +157,10 @@
 						"*": {
 							"texture": "acacia_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -159,6 +171,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "acacia_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -195,6 +211,10 @@
 						"west": {
 							"texture": "barrel_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -230,6 +250,10 @@
 						"west": {
 							"texture": "birch_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -241,6 +265,10 @@
 						"*": {
 							"texture": "birch_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -251,6 +279,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "birch_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -287,6 +319,10 @@
 						"west": {
 							"texture": "bookshelf",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -321,6 +357,10 @@
 						},
 						"west": {
 							"texture": "mushroom_brown_west",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -357,6 +397,10 @@
 						"west": {
 							"texture": "cartography_table_side2",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -391,6 +435,10 @@
 						},
 						"west": {
 							"texture": "pumpkin_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -427,6 +475,10 @@
 						"west": {
 							"texture": "crafting_table_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -462,6 +514,10 @@
 						"west": {
 							"texture": "dark_oak_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -473,6 +529,10 @@
 						"*": {
 							"texture": "dark_oak_planks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -483,6 +543,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "dark_oak_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -518,6 +582,10 @@
 						},
 						"west": {
 							"texture": "fletching_table_side2",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

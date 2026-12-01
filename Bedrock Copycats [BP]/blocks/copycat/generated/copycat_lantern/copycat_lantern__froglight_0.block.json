@@ -43,13 +43,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -125,6 +129,10 @@
 						"west": {
 							"texture": "ochre_froglight_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
 					"minecraft:light_emission": 15
@@ -161,6 +169,10 @@
 						"west": {
 							"texture": "pearlescent_froglight_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
 					"minecraft:light_emission": 15
@@ -196,6 +208,10 @@
 						},
 						"west": {
 							"texture": "verdant_froglight_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					},

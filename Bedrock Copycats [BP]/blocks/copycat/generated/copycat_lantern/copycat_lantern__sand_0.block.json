@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "black_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "blue_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -136,6 +148,10 @@
 						"*": {
 							"texture": "brown_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +162,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "cyan_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -158,6 +178,10 @@
 						"*": {
 							"texture": "gray_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -168,6 +192,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "green_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -180,6 +208,10 @@
 						"*": {
 							"texture": "light_blue_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -190,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "light_gray_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -202,6 +238,10 @@
 						"*": {
 							"texture": "lime_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -212,6 +252,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "magenta_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -224,6 +268,10 @@
 						"*": {
 							"texture": "orange_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -234,6 +282,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "pink_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -246,6 +298,10 @@
 						"*": {
 							"texture": "purple_concrete_powder",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -256,6 +312,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "red_concrete_powder",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -269,6 +329,10 @@
 							"texture": "red_sand",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -281,6 +345,10 @@
 							"texture": "flattened_sand",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}

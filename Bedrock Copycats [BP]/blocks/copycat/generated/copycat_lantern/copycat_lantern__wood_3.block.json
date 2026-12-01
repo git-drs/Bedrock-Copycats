@@ -53,13 +53,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -111,6 +115,10 @@
 						"*": {
 							"texture": "stripped_dark_oak_wood",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +154,10 @@
 						"west": {
 							"texture": "stripped_jungle_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -156,6 +168,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_jungle_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -192,6 +208,10 @@
 						"west": {
 							"texture": "stripped_mangrove_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -202,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_mangrove_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -238,6 +262,10 @@
 						"west": {
 							"texture": "stripped_oak_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -248,6 +276,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_oak_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -284,6 +316,10 @@
 						"west": {
 							"texture": "stripped_pale_oak_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -294,6 +330,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_pale_oak_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -330,6 +370,10 @@
 						"west": {
 							"texture": "stripped_poplar_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -340,6 +384,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_poplar_log_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -376,6 +424,10 @@
 						"west": {
 							"texture": "stripped_spruce_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -386,6 +438,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_spruce_wood",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

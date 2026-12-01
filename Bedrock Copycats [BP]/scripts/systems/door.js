@@ -34,30 +34,8 @@ const DoorComponent = {
       return;
     }
 
-    // Default hinge is left; if block to player's left is a door, this door is right-hinged
-    let hinge = "left";
-    try {
-      const cardinal = event.permutationToPlace.getState("minecraft:cardinal_direction") || "north";
-      const leftOffset = {
-        north: { x: -1, z: 0 },
-        south: { x: 1, z: 0 },
-        east:  { x: 0, z: -1 },
-        west:  { x: 0, z: 1 }
-      }[cardinal] || { x: -1, z: 0 };
-
-      const leftNeighbor = dimension.getBlock({
-        x: block.location.x + leftOffset.x,
-        y: block.location.y,
-        z: block.location.z + leftOffset.z
-      });
-      if (leftNeighbor && getShapeId(leftNeighbor.typeId) === "cc:copycat_door") {
-        hinge = "right";
-      }
-    } catch {}
-
     event.permutationToPlace = event.permutationToPlace
       .withState("cc:half", "lower")
-      .withState("cc:hinge", hinge)
       .withState("cc:open", false);
 
     // Place upper half on the next tick

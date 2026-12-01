@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "infested_cracked_stone_bricks",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "infested_mossy_stone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -136,6 +148,10 @@
 						"*": {
 							"texture": "infested_stone",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +162,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "infested_stone_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -158,6 +178,10 @@
 						"*": {
 							"texture": "iron_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -168,6 +192,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "lapis_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -180,6 +208,10 @@
 						"*": {
 							"texture": "lapis_ore",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -190,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "light_blue_concrete",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -202,6 +238,10 @@
 						"*": {
 							"texture": "light_blue_glazed_terracotta",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -212,6 +252,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "light_blue_shulker_box",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -224,6 +268,10 @@
 						"*": {
 							"texture": "light_gray_concrete",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -234,6 +282,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "light_gray_shulker_box",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -246,6 +298,10 @@
 						"*": {
 							"texture": "lime_concrete",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -256,6 +312,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "lime_glazed_terracotta",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -268,6 +328,10 @@
 						"*": {
 							"texture": "lime_shulker_box",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -278,6 +342,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "magenta_concrete",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

@@ -130,6 +130,109 @@ For each block, the full lifecycle is:
   7. **Fence Gate (`copycat_fence_gate.geo.json`)**: Corrected open gate leaf UV dimensions to match rotated 3D coordinates.
   8. **Fence & Board (`copycat_fence.geo.json`, `copycat_board.geo.json`)**: Stripped 336 degenerate `[0, 0]` UV faces and corrected board 16x2x16 mapping.
   9. **Rebuild & Deployment**: Verified 0 UV errors across all 25 block shapes and 2,088 generated block variants; deployed to development packs.
+- **Step 16**: Ladder & Button Spatial Alignment & Dynamic Selection Box Synchronization:
+  1. **Root Cause Analysis (Ladder)**: In `copycat_ladder.block.json`, `cardinal_direction` permutations for `east` and `west` had swapped rotations (`[0, 90, 0]` vs `[0, 270, 0]`), causing the visual ladder to face the opposite wall. Furthermore, `minecraft:selection_box` was omitted from permutations, causing the selection outline to remain stuck at the North wall (`Z: -8..-6`) in all 4 cardinal directions.
+  2. **Root Cause Analysis (Button)**: In `copycat_button.geo.json`, the button was modeled hovering at $Y \in [6, 10]$ in mid-air instead of on the floor ($Y \in [0, 2]$). When rotated by `[90, 0, 0]` on walls, the mid-air offset displaced the mesh into the floor/wall boundary. Additionally, `selection_box` was missing from wall/ceiling permutations, leaving the selection outline permanently on the floor.
+  3. **Button Geometry Standardization (`copycat_button.geo.json`)**: Standardized `geometry.copycat_button_unpressed` ($Y \in [0, 2]$) and `pressed` ($Y \in [0, 1]$) resting on the floor with exact 1:1 UV coordinates.
+  4. **Button Permutation & Selection Overhaul (`copycat_button.block.json`)**: Configured canonical 6-face rotations matching Bedrock documentation: `up` (`[0, 0, 0]`), `down` (`[180, 0, 0]`), `north` (`[90, 0, 0]`), `south` (`[-90, 0, 0]`), `west` (`[0, 0, -90]`), `east` (`[0, 0, 90]`). Added exact wall/ceiling/floor `selection_box` definitions to every permutation.
+  5. **Ladder Rotation & Selection Synchronization (`copycat_ladder.block.json`)**: Corrected `east` (`[0, 270, 0]`) and `west` (`[0, 90, 0]`) rotations. Added matching `selection_box` per cardinal direction: North (`[-8, 0, -8], [16, 16, 2]`), South (`[-8, 0, 6], [16, 16, 2]`), East (`[6, 0, -8], [2, 16, 16]`), West (`[-8, 0, -8], [2, 16, 16]`).
+  6. **Rebuild & Deployment**: Regenerated all 174 ladder and button block variant files via `npm run datagen` and deployed directly to `development_behavior_packs` and `development_resource_packs`.
+- **Step 17**: Texturing Handler Lock & Direct Inventory Recovery (Right-Click & Shift-Click):
+  1. **Texturing Lock (`ALLOW_RETEXTURE = false`)**: Updated `config.js` and `scripts/systems/texturing.js` to strictly reject texturing if a block is already textured (`!isBaseShape || isVariant`). This ensures textured copycat blocks cannot be accidentally re-textured, and holding a block item against a textured copycat block cleanly permits normal block placement without consuming/swapping textures.
+  2. **Direct Inventory Addition (`compat.js: giveOrDrop`)**: Resolved the critical container bug where `player.getComponent("minecraft:inventory")?.container?.addItem()` returned `undefined` on success, causing items to be dropped or lost. Standardized fallback across `player.getComponent("minecraft:inventory")` and `player.getComponent("inventory")`. `addItem()` places items directly into the player's inventory first; only if the inventory is completely full does it spawn the remaining items at their feet.
+  3. **Robust Material Lookup (`registry.js: getMaterialItem`)**: Added automatic fallback to the group's material values if `stateValue` is absent, guaranteeing the material item is always retrieved.
+  4. **Direct Inventory Refund on Right-Click & Shift-Click (`wrench.js`, `main.js`)**:
+     - **Normal Right-Click**: Untextures the block and places the removed material item directly inside the player's inventory.
+     - **Shift-Click**: Dismantles/picks up the block and places both the base copycat block and the textured material block directly inside the player's inventory.
+     - Dispatched for both Wrench and Empty Hand (while preserving interaction for doors, buttons, fence gates, and trapdoors).
+  5. **Verification & Deployment**: Verified with `npm run datagen:check` (2,102 files in sync) and deployed to `development_behavior_packs` and `development_resource_packs`.
+- **Step 18**: Ladder Collision Box & Selection Box Alignment Fix:
+  1. **Root Cause Analysis**: While the 3D visual geometry rotated properly (`rotation: [0, 270, 0]` for East and `[0, 90, 0]` for West), rotating the North-resting geometry ($Z \in [-8, -6]$) by $270^\circ$ places the visual mesh at $X \in [-8, -6]$ (West wall), but `selection_box` had been mistakenly assigned to `origin: [6, 0, -8]` ($X \in [6, 8]$). Conversely, rotating by $90^\circ$ places the visual mesh at $X \in [6, 8]$ (East wall), but `selection_box` had been assigned to `[-8, 0, -8]`. Furthermore, `minecraft:collision_box` was previously set to `false`, leaving the ladder with no physical collision.
+  2. **Aligned Collision & Selection Boxes**:
+     - `north`: `collision_box` & `selection_box` = `[-8, 0, -8]`, size `[16, 16, 2]` ($Z \in [-8, -6]$).
+     - `south`: `collision_box` & `selection_box` = `[-8, 0, 6]`, size `[16, 16, 2]` ($Z \in [6, 8]$).
+     - `east`: `collision_box` & `selection_box` = `[-8, 0, -8]`, size `[2, 16, 16]` ($X \in [-8, -6]$).
+     - `west`: `collision_box` & `selection_box` = `[6, 0, -8]`, size `[2, 16, 16]` ($X \in [6, 8]$).
+  3. **Datagen Rebuild & Deployment**: Regenerated all 87 `copycat_ladder__*.block.json` files via `npm run datagen`, verified with `npm run datagen:check`, and synced packs to `development_*_packs/`.
+- **Step 19**: Wall Attachment Realignment (Ladder & Button) + Iron Bars 1:1 Geometric Pixel Cutouts:
+  1. **Ladder Wall Attachment Realignment (`copycat_ladder.block.json`)**:
+     - Enabled trait `minecraft:placement_position` with `minecraft:block_face` alongside `minecraft:cardinal_direction`.
+     - Synced each clicked wall face to its exact physical wall attachment and box:
+       - Placed on **South** face of wall block (`block_face == 'south'` or facing `north`): attaches to **North** side of ladder block ($Z \in [-8, -6]$), `rotation: [0, 0, 0]`, collision & selection box `origin: [-8, 0, -8], size: [16, 16, 2]`.
+       - Placed on **North** face of wall block (`block_face == 'north'` or facing `south`): attaches to **South** side of ladder block ($Z \in [6, 8]$), `rotation: [0, 180, 0]`, collision & selection box `origin: [-8, 0, 6], size: [16, 16, 2]`.
+       - Placed on **West** face of wall block (`block_face == 'west'` or facing `east`): attaches to **East** side of ladder block ($X \in [6, 8]$), `rotation: [0, 90, 0]`, collision & selection box `origin: [6, 0, -8], size: [2, 16, 16]`.
+       - Placed on **East** face of wall block (`block_face == 'east'` or facing `west`): attaches to **West** side of ladder block ($X \in [-8, -6]$), `rotation: [0, 270, 0]`, collision & selection box `origin: [-8, 0, -8], size: [2, 16, 16]`.
+  2. **Button Wall Attachment Realignment (`copycat_button.block.json`)**:
+     - Corrected wall permutation rotations and selection boxes:
+       - `block_face == 'south'`: attaches to North wall ($Z \in [-8, -6]$), `rotation: [90, 0, 0]`, `origin: [-3, 6, -8], size: [6, 4, 2]`.
+       - `block_face == 'north'`: attaches to South wall ($Z \in [6, 8]$), `rotation: [-90, 0, 0]`, `origin: [-3, 6, 6], size: [6, 4, 2]`.
+       - `block_face == 'west'`: attaches to East wall ($X \in [6, 8]$), `rotation: [0, 0, 90]`, `origin: [6, 5, -2], size: [2, 6, 4]`.
+       - `block_face == 'east'`: attaches to West wall ($X \in [-8, -6]$), `rotation: [0, 0, -90]`, `origin: [-8, 5, -2], size: [2, 6, 4]`.
+  3. **Iron Bars Vanilla 1:1 Geometric Pixel Cutouts (`copycat_bars.geo.json`)**:
+     - Mapped vanilla `iron_bars.png` 16x16 pixel cutout transparency: vertical posts at columns 2..3, 7..8 (center), 12..13; crossbars at rows 2..3, 7..8, 12..13.
+     - Regenerated all 21 modular geometries (`post`, `side`, `straight`, `side2`, `tee`, `quad` + directional variants) with sub-cubes matching the exact vanilla cutouts with 1:1 world UV mapping. All solid materials textured onto copycat bars now have authentic empty pixel windows identical to vanilla iron bars.
+  4. **Datagen Rebuild, Validation & Auto-Deploy**:
+     - Ran `npm run datagen`: all 174 ladder and button variants updated, all 2,088 copycat blocks compiled.
+     - Ran `npm run datagen:check`: 2,102 files clean with 0 errors.
+     - Automatically synced all updated BP and RP files to `/data/data/com.termux/files/home/storage/shared/games/com.mojang/development_*_packs/`.
+- **Step 20**: Button 90-Degree Y-Axis Rotation Alignment (Horizontal Wall & Facing Floor/Ceiling):
+  1. **Root Cause Analysis**: `copycat_button.block.json` had incorrect Z-roll rotations (`[0, 0, 90]` and `[0, 0, -90]`) for West and East walls, which tilted the button on its side into an unnatural vertical orientation (height 6, width 4) instead of remaining horizontal along the wall. In addition, floor and ceiling permutations had inverted 90° Y yaw relative to player line of sight (perpendicular instead of parallel).
+  2. **Unified Rotation System**:
+     - **Walls**: All 4 walls use `rx = 90` pitched to wall, with Y-axis yaw matching the face clicked:
+       - `block_face == 'south'`: attaches to North wall ($Z \in [-8, -6]$), `rotation: [90, 0, 0]`, `origin: [-3, 6, -8], size: [6, 4, 2]`.
+       - `block_face == 'north'`: attaches to South wall ($Z \in [6, 8]$), `rotation: [90, 180, 0]`, `origin: [-3, 6, 6], size: [6, 4, 2]`.
+       - `block_face == 'west'`: attaches to East wall ($X \in [6, 8]$), `rotation: [90, 270, 0]`, `origin: [6, 6, -3], size: [2, 4, 6]`.
+       - `block_face == 'east'`: attaches to West wall ($X \in [-8, -6]$), `rotation: [90, 90, 0]`, `origin: [-8, 6, -3], size: [2, 4, 6]`.
+     - **Floor**:
+       - Facing North/South: `rotation: [0, 90, 0]`, `origin: [-2, 0, -3], size: [4, 2, 6]` (length 6 aligned with line of sight).
+       - Facing East/West: `rotation: [0, 0, 0]`, `origin: [-3, 0, -2], size: [6, 2, 4]` (length 6 aligned with line of sight).
+     - **Ceiling**:
+       - Facing North/South: `rotation: [180, 90, 0]`, `origin: [-2, 14, -3], size: [4, 2, 6]`.
+       - Facing East/West: `rotation: [180, 0, 0]`, `origin: [-3, 14, -2], size: [6, 2, 4]`.
+  3. **Rebuild & Auto-Deployment**:
+     - Ran `npm run datagen` (rebuilt all 87 `copycat_button__*.block.json` variants).
+     - Verified with `npm run datagen:check` (2,102 files clean).
+     - Synced directly to `development_behavior_packs` and `development_resource_packs`.
+- **Step 21**: Unified Wall Rotation & Bounding Box System Synchronization (Panels, Boards, Vertical Slabs, Steps):
+  1. **Panels (`copycat_pannel.block.json`)**:
+     - Enabled `minecraft:placement_position` (`block_face`) with fallback to `cardinal_direction`.
+     - Standardized all 4 wall rotations using horizontal pitch `[90, ry, 0]`: South wall `[90, 0, 0]`, North wall `[90, 180, 0]`, West wall `[90, 270, 0]`, East wall `[90, 90, 0]`.
+     - Synchronized 3-pixel collision and selection boxes (`size: [16, 16, 3]` and `[3, 16, 16]`) matching each wall facet.
+  2. **Horizontal Panels (`copycat_pannel_horizontal.block.json`)**:
+     - Bumped to `format_version: 1.21.70`.
+     - Added synchronized 3-pixel collision and selection boxes for `bottom` (`[-8, 0, -8], size: [16, 3, 16]`) and `top` (`[-8, 13, -8], size: [16, 3, 16]`).
+  3. **Boards (`copycat_board.block.json`)**:
+     - Bumped to `format_version: 1.21.70`.
+     - Replaced compound Z-rotations with standard `[90, ry, 0]` wall rotations.
+     - Added 2-pixel collision and selection boxes across all 12 permutations (4 walls, 4 floor cardinals, 4 ceiling cardinals).
+  4. **Vertical Slabs (`copycat_vertical_slab.block.json`)**:
+     - Enabled `minecraft:placement_position` (`block_face`) alongside `cardinal_direction`.
+     - Added synchronized 8-pixel collision and selection boxes across all 4 cardinal facets ($X \in [-8, 0], [0, 8]$ and $Z \in [-8, 0], [0, 8]$).
+  5. **Steps (`copycat_step.block.json`)**:
+     - Expanded permutations to 8 explicit cases combining `vertical_half` (bottom/top) and `cardinal_direction` (north, south, east, west).
+     - Aligned physical stepped collision and selection boxes with the upper and lower quarter-step geometries.
+  6. **Rebuild, Verification & Auto-Deploy**:
+     - Regenerated 436 block variant files via `npm run datagen`.
+     - Verified with `npm run datagen:check` (2,102 files clean, 0 diffs).
+     - Auto-deployed all updated behavior and resource pack assets directly to development packs.
+- **Step 22**: Fence Gate 1:1 Authentic Visual Geometry & Multi-Cardinal Bounding Box Fix:
+  1. **Root Cause Analysis**: The fence gate previously had placeholder 4-cube geometry consisting of 16px solid posts and a solid 12x8x2 slab with no rails, no center struts, and no open windows. Additionally, permutations did not rotate `collision_box` or `selection_box` with `minecraft:cardinal_direction`, causing East and West fence gates to have bounding boxes perpendicular to the rendered mesh.
+  2. **1:1 Create / Vanilla 3D Geometry (`copycat_fence_gate.geo.json`)**:
+     - Reconstructed all 4 fence gate geometries (`closed`, `open`, `wall_closed`, `wall_open`) using the official Create 28-cube model with authentic sub-quadrant directional face UV mapping.
+     - **Closed**: Two 11px side posts ($Y \in [5, 16]$), upper rails ($Y \in [12, 15]$), lower rails ($Y \in [6, 9]$), dual center vertical struts ($Y \in [9, 12]$) meeting at center $X=0$, and twin 4x3 open windows.
+     - **Open**: Side posts stay stationary while both gate wings swing $90^\circ$ forward into $+Z$, hugging the outer posts ($X \in [-8, -6]$ and $[6, 8]$) and leaving a 12-pixel wide open passage.
+     - **In-Wall**: Lowered by 3px ($Y \in [2, 13]$ for posts, $Y \in [3, 12]$ for gate wings).
+  3. **16-State Block Permutations (`copycat_fence_gate.block.json`)**:
+     - Expanded permutations to 16 explicit states combining `cardinal_direction` (north, south, east, west) $\times$ `cc:open` (false, true) $\times$ `cc:in_wall` (false, true).
+     - Aligned collision boxes (height 24 when closed, height 21 when in wall, `false` when open) and selection boxes (height 16/13) along the correct world axes (X-aligned for North/South, Z-aligned for East/West).
+  4. **Rebuild, Verification & Auto-Deploy**:
+     - Regenerated all 87 `copycat_fence_gate__*.block.json` files via `npm run datagen`.
+     - Verified with `npm run datagen:check` (2,102 files clean, 0 diffs).
+     - Auto-deployed to `com.mojang/development_*_packs/`.
+
+
+
+
 
 
 

@@ -48,13 +48,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -106,6 +110,10 @@
 						"*": {
 							"texture": "crimson_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -141,6 +149,10 @@
 						"west": {
 							"texture": "crimson_log_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -151,6 +163,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_crimson_stem_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -187,6 +203,10 @@
 						"west": {
 							"texture": "stripped_crimson_stem_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -197,6 +217,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "stripped_warped_stem_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -233,6 +257,10 @@
 						"west": {
 							"texture": "stripped_warped_stem_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -243,6 +271,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "warped_stem_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -278,6 +310,10 @@
 						},
 						"west": {
 							"texture": "warped_stem_side",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

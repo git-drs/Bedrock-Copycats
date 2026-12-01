@@ -56,13 +56,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -114,6 +118,10 @@
 						"*": {
 							"texture": "polished_diorite",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -124,6 +132,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "polished_granite",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -136,6 +148,10 @@
 						"*": {
 							"texture": "flattened_prismarine",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -146,6 +162,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "prismarine_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -158,6 +178,10 @@
 						"*": {
 							"texture": "purple_concrete",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -168,6 +192,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "purple_glazed_terracotta",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -180,6 +208,10 @@
 						"*": {
 							"texture": "purple_shulker_box",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -190,6 +222,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "flattened_purpur_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -226,6 +262,10 @@
 						"west": {
 							"texture": "purpur_pillar_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -261,6 +301,10 @@
 						"west": {
 							"texture": "flattened_quartz_block_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -271,6 +315,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "quartz_bricks",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -307,6 +355,10 @@
 						"west": {
 							"texture": "quartz_pillar_side",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -317,6 +369,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "raw_copper_block",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}
@@ -329,6 +385,10 @@
 						"*": {
 							"texture": "raw_gold_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -340,6 +400,10 @@
 						"*": {
 							"texture": "raw_iron_block",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -350,6 +414,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "red_concrete",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					}

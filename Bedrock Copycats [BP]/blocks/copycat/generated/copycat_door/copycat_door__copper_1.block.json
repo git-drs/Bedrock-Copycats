@@ -8,10 +8,6 @@
 					"lower",
 					"upper"
 				],
-				"cc:hinge": [
-					"left",
-					"right"
-				],
 				"cc:open": [
 					false,
 					true
@@ -89,69 +85,9 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:half') == 'lower' && q.block_state('cc:open') && q.block_state('cc:hinge') == 'left'",
+				"condition": "q.block_state('cc:half') == 'lower' && q.block_state('cc:open')",
 				"components": {
-					"minecraft:geometry": "geometry.copycat_door_lower_open_left",
-					"minecraft:collision_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							3,
-							16,
-							16
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							3,
-							16,
-							16
-						]
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:half') == 'upper' && q.block_state('cc:open') && q.block_state('cc:hinge') == 'left'",
-				"components": {
-					"minecraft:geometry": "geometry.copycat_door_upper_open_left",
-					"minecraft:collision_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							3,
-							16,
-							16
-						]
-					},
-					"minecraft:selection_box": {
-						"origin": [
-							-8,
-							0,
-							-8
-						],
-						"size": [
-							3,
-							16,
-							16
-						]
-					}
-				}
-			},
-			{
-				"condition": "q.block_state('cc:half') == 'lower' && q.block_state('cc:open') && q.block_state('cc:hinge') == 'right'",
-				"components": {
-					"minecraft:geometry": "geometry.copycat_door_lower_open_right",
+					"minecraft:geometry": "geometry.copycat_door_lower_open",
 					"minecraft:collision_box": {
 						"origin": [
 							5,
@@ -179,9 +115,9 @@
 				}
 			},
 			{
-				"condition": "q.block_state('cc:half') == 'upper' && q.block_state('cc:open') && q.block_state('cc:hinge') == 'right'",
+				"condition": "q.block_state('cc:half') == 'upper' && q.block_state('cc:open')",
 				"components": {
-					"minecraft:geometry": "geometry.copycat_door_upper_open_right",
+					"minecraft:geometry": "geometry.copycat_door_upper_open",
 					"minecraft:collision_box": {
 						"origin": [
 							5,
@@ -221,7 +157,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [
@@ -245,7 +181,7 @@
 				}
 			},
 			{
-				"condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
 				"components": {
 					"minecraft:transformation": {
 						"rotation": [

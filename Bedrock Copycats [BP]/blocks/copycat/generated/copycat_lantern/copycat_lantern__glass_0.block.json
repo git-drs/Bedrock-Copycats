@@ -45,13 +45,17 @@
 				],
 				"size": [
 					6,
-					9,
+					11,
 					6
 				]
 			},
 			"minecraft:material_instances": {
 				"*": {
 					"texture": "copycat_base",
+					"render_method": "alpha_test"
+				},
+				"glow": {
+					"texture": "lantern",
 					"render_method": "alpha_test"
 				}
 			},
@@ -103,6 +107,10 @@
 						"*": {
 							"texture": "blue_ice",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -115,6 +123,10 @@
 							"texture": "glowstone",
 							"render_method": "alpha_test",
 							"isotropic": true
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					},
 					"minecraft:light_emission": 15
@@ -127,6 +139,10 @@
 						"*": {
 							"texture": "ice_packed",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -138,6 +154,10 @@
 						"*": {
 							"texture": "redstone_lamp_off",
 							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
+							"render_method": "alpha_test"
 						}
 					}
 				}
@@ -148,6 +168,10 @@
 					"minecraft:material_instances": {
 						"*": {
 							"texture": "sea_lantern",
+							"render_method": "alpha_test"
+						},
+						"glow": {
+							"texture": "lantern",
 							"render_method": "alpha_test"
 						}
 					},
