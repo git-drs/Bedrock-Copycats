@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
 
-function mkButtonCube(height, oy = 0) {
-  // Centered along X: [-3, 3] (size 6), Y: [oy, oy + height], Z: [-2, 2] (size 4)
-  const ox = -3, oz = -2;
+function mkButtonCube(height) {
+  // Centered along X: [-3, 3] (size 6), Y: [0, height], Z: [-2, 2] (size 4)
+  const ox = -3, oy = 0, oz = -2;
   const sx = 6, sy = height, sz = 4;
   const x0 = ox + 8, z0 = oz + 8;
   const y0 = 16 - (oy + sy);
@@ -46,8 +46,7 @@ const fileData = {
   format_version: "1.21.20",
   "minecraft:geometry": [
     mkGeo("geometry.copycat_button_unpressed", mkButtonCube(2)),
-    mkGeo("geometry.copycat_button_pressed", mkButtonCube(1)),
-    mkGeo("geometry.copycat_button_item", mkButtonCube(4, 6))
+    mkGeo("geometry.copycat_button_pressed", mkButtonCube(1))
   ]
 };
 

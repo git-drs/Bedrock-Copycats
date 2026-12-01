@@ -5,7 +5,7 @@
 		"description": "Bedrock Copycats Behavior Pack",
 		"uuid": "d47ec39c-2f29-25fe-82ef-9a70c9b970e3",
 		"version": [1, 0, 0],
-		"min_engine_version": [1, 21, 130]
+		"min_engine_version": [1, 21, 93]
 	},
 	"metadata": {
 		"authors": ["WILD DRS"],

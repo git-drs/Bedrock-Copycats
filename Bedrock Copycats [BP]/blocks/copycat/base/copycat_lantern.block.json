@@ -61,17 +61,7 @@
 			"minecraft:destructible_by_explosion": {
 				"explosion_resistance": 15.0
 			},
-			"minecraft:loot": "loot_tables/blocks/copycat_lantern.json",
-			"minecraft:placement_filter": {
-				"conditions": [
-					{
-						"allowed_faces": [
-							"up",
-							"down"
-						]
-					}
-				]
-			}
+			"minecraft:loot": "loot_tables/blocks/copycat_lantern.json"
 		},
 		"permutations": [
 			{

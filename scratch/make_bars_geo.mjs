@@ -216,10 +216,27 @@ function makeGeo(id, arms) {
 
 const geometries = [
   makeGeo("geometry.copycat_bars_post", {}),
+  makeGeo("geometry.copycat_bars_n", { north: true }),
+  makeGeo("geometry.copycat_bars_s", { south: true }),
+  makeGeo("geometry.copycat_bars_ns", { north: true, south: true }),
+  makeGeo("geometry.copycat_bars_e", { east: true }),
+  makeGeo("geometry.copycat_bars_w", { west: true }),
+  makeGeo("geometry.copycat_bars_ew", { east: true, west: true }),
+  makeGeo("geometry.copycat_bars_ne", { north: true, east: true }),
+  makeGeo("geometry.copycat_bars_nw", { north: true, west: true }),
+  makeGeo("geometry.copycat_bars_se", { south: true, east: true }),
+  makeGeo("geometry.copycat_bars_sw", { south: true, west: true }),
+  makeGeo("geometry.copycat_bars_new", { north: true, east: true, west: true }),
+  makeGeo("geometry.copycat_bars_nse", { north: true, south: true, east: true }),
+  makeGeo("geometry.copycat_bars_nsw", { north: true, south: true, west: true }),
+  makeGeo("geometry.copycat_bars_sew", { south: true, east: true, west: true }),
+  makeGeo("geometry.copycat_bars_nsew", { north: true, south: true, east: true, west: true }),
+
+  // Canonical shapes used with block permutations and rotations:
   makeGeo("geometry.copycat_bars_side", { north: true }),
   makeGeo("geometry.copycat_bars_straight", { north: true, south: true }),
   makeGeo("geometry.copycat_bars_side2", { north: true, west: true }),
-  makeGeo("geometry.copycat_bars_tee", { north: true, south: true, west: true }),
+  makeGeo("geometry.copycat_bars_tee", { north: true, west: true, east: true }),
   makeGeo("geometry.copycat_bars_quad", { north: true, south: true, west: true, east: true })
 ];
 
