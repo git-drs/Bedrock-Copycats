@@ -93,6 +93,7 @@ export function buildRegistryModule({ cfg, vanilla, shapes, groups, materials, f
       rotate: s.transform.rotate,
       position: s.transform.position,
       connections: s.connections,
+      orient: s.orient,
     }])),
     groups: Object.fromEntries(groups.map((g) => [g.id, { sound: g.sound, render: g.render, values: g.values, retired: g.retired }])),
     // item id (without "minecraft:") -> [group id, state value]

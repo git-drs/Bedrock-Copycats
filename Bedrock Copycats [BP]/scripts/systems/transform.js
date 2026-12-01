@@ -1,11 +1,13 @@
 // systems/transform.js - wrench on an untextured, transformable copycat: rotate (top/bottom face) or flip half (sides).
+// Beams and panels have their own sub-block orientation rules (systems/orient.js).
 import { system } from "@minecraft/server";
 import { COOLDOWN_TICKS, SOUNDS } from "../config.js";
-import { canChangePosition, canRotate, isTransformable } from "../core/registry.js";
+import { canChangePosition, canRotate, getOrient, isTransformable } from "../core/registry.js";
 import { nextRotation, getState, permutationFrom, toggledPosition } from "../core/blockStates.js";
 import { tryCooldown, blockKey } from "../core/cooldown.js";
 import { playSound } from "../core/sound.js";
 import { updateWithNeighbors } from "./connections.js";
+import { wrenchOrient } from "./orient.js";
 
 export function handleTransform({ player, block, face, cancel }) {
   if (!tryCooldown(`xf|${player.id}|${blockKey(block)}`, COOLDOWN_TICKS.transform)) return;
@@ -17,6 +19,7 @@ export function handleTransform({ player, block, face, cancel }) {
     try {
       const target = dimension.getBlock(location);
       if (!target || target.typeId !== typeId || !isTransformable(typeId)) return;
+      if (getOrient(typeId)) return wrenchOrient(player, target, String(face).toLowerCase());
       const perm = target.permutation;
 
       if (perm.getState("cc:axis") !== undefined) {

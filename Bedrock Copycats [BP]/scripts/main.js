@@ -15,6 +15,7 @@ import "./systems/lantern.js";
 import "./systems/pressurePlate.js";
 import "./systems/button.js";
 import "./systems/step.js";
+import "./systems/orient.js";
 import "./systems/support.js";
 import "./systems/connections.js";
 

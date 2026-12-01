@@ -1,6 +1,6 @@
 // api.js - public API for other scripts/packs. Function names are kept from the previous version.
 import {
-  addExternalVariant, canChangePosition, canRotate, getGroupId, getShapeId, isBaseShape, isTransformable, listExternalVariants,
+  addExternalVariant, canChangePosition, canRotate, getGroupId, getShapeId, getOrient, isBaseShape, isTransformable, listExternalVariants,
   listMaterialItems, listShapeIds, registryMeta, resolveTexture, MATERIAL_STATE, getMaterialItem, getShape,
 } from "./core/registry.js";
 import {
@@ -25,6 +25,7 @@ export {
 export const getBlockTransformCapabilities = (blockType) => ({
   canRotate: canRotate(blockType),
   canChangePosition: canChangePosition(blockType),
+  canOrient: !!getOrient(blockType),
   isTransformable: isTransformable(blockType),
 });
 

@@ -17,11 +17,8 @@ This document outlines the copycat block ecosystem from Java edition (**Create**
 | `cc:copycat_stair` | Yes | 5 corner shapes (`straight`, `inner_left`, `inner_right`, `outer_left`, `outer_right`), auto-cornering with adjacent stairs, stepped compound collision. |
 | `cc:copycat_slope` | Yes | 45° ramp with 16-step smooth walk-up collision. |
 | `cc:copycat_fence` | Yes | 4-way dynamic connections to fences/solid blocks, 1.5-block collision height (24px). |
-| `cc:copycat_beam` | Yes | 8x8 center post, 3-axis placement (X, Y, Z cardinal & face). |
-| `cc:copycat_beam_corner` | Yes | Vertical L-corner beam. |
-| `cc:copycat_beam_horizontal_corner` | Yes | Horizontal L-corner beam. |
-| `cc:copycat_pannel` | Yes | 2-pixel thick vertical wall panel, 4 cardinal rotations. |
-| `cc:copycat_pannel_horizontal` | Yes | 2-pixel thick horizontal floor/ceiling panel. |
+| `cc:copycat_beam` | Yes | 8x8 beam on any axis (X, Y, Z) and 9 positions per axis (middle, 4 edges, 4 corners) = 27 placements. Placement follows the click point and neighbouring beams/panels; wrench rotates or slides it. |
+| `cc:copycat_pannel` | Yes | 3-pixel plate on any of the 6 cell faces or centred in the cell (9 placements). Placement follows the face clicked; wrench rotates or slides it. |
 | `cc:copycat_board` | Yes | 2-pixel thin surface sheet/cover. |
 | `cc:copycat_trapdoor` | Yes | Top/bottom half, open/closed interaction with sounds. |
 | `cc:copycat_table` | No | Decorative untextured utility/crafting base. |
@@ -40,11 +37,8 @@ In Java Edition, copycat blocks originate from two primary mods:
 | **Copycat Slab** | Copycats+ | Half slab (horizontal/vertical) | **Implemented** (`copycat_slab`) |
 | **Copycat Stairs** | Copycats+ | Stairs with corners | **Implemented** (`copycat_stair`) |
 | **Copycat Slope** | Copycats+ | 45-degree ramp | **Implemented** (`copycat_slope`) |
-| **Copycat Beam** | Copycats+ | 8x8 beam, 3-axis | **Implemented** (`copycat_beam`) |
-| **Copycat Corner Beam** | Copycats+ | L-shaped beam | **Implemented** (`copycat_beam_corner`) |
-| **Copycat Horizontal Corner Beam** | Copycats+ | Horizontal L-beam | **Implemented** (`copycat_beam_horizontal_corner`) |
-| **Copycat Panel** | Create / Copycats+ | Thin vertical wall panel | **Implemented** (`copycat_pannel`) |
-| **Copycat Horizontal Panel** | Copycats+ | Thin floor/ceiling panel | **Implemented** (`copycat_pannel_horizontal`) |
+| **Copycat Beam** | Copycats+ | 8x8 beam, any axis, middle / edge / corner | **Implemented** (`copycat_beam`; the old corner and horizontal-corner beams are now positions of this block) |
+| **Copycat Panel** | Create / Copycats+ | Thin plate on any face or centred | **Implemented** (`copycat_pannel`; replaces the old horizontal panel) |
 | **Copycat Board** | Copycats+ | Thin surface cover | **Implemented** (`copycat_board`) |
 | **Copycat Fence** | Copycats+ | Connecting fence post + rails | **Implemented** (`copycat_fence`) |
 | **Copycat Trapdoor** | Copycats+ | Interactive trapdoor | **Implemented** (`copycat_trapdoor`) |

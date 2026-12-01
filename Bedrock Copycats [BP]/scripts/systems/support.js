@@ -48,7 +48,9 @@ function copycatFace(nb, shape, face, kind) {
     case "cc:copycat_door": return kind === "door" && face === "up" && s["cc:half"] === "lower";
     default:
       if (kind === "center" && (face === "up" || face === "down") && COPYCAT_CENTER.has(shape)) {
-        return shape !== "cc:copycat_chain" || s["cc:axis"] === "y";
+        if (shape === "cc:copycat_chain") return s["cc:axis"] === "y";
+        if (shape === "cc:copycat_beam") return s["cc:axis"] === "y" && s["cc:off_a"] === "mid" && s["cc:off_b"] === "mid"; // only an upright, centred beam is a centre post
+        return true;
       }
       return false;
   }

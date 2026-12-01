@@ -40,6 +40,11 @@ export async function loadShapes({ cfg, bpDir, overrides, log }) {
     const conn = states.map((s) => s.match(CONNECTION_STATE)).filter(Boolean);
     const connections = conn.length ? { prefix: `${conn[0][1]}:`, directions: conn.map((m) => m[2]) } : null;
 
+    // sub-block placement: beams (<ns>:axis + <ns>:off_a/off_b) and panels (<ns>:axis + <ns>:layer) are oriented by systems/orient.js
+    const ns = cfg.namespace;
+    const orient = states.includes(`${ns}:axis`) && states.includes(`${ns}:off_a`) && states.includes(`${ns}:off_b`) ? "beam"
+      : states.includes(`${ns}:axis`) && states.includes(`${ns}:layer`) ? "panel" : null;
+
     for (const perm of block.permutations ?? []) {
       if (perm.components?.["minecraft:material_instances"]) log.warn(`${id}: a permutation overrides minecraft:material_instances; generated material permutations are appended after it and win.`);
     }
@@ -49,7 +54,7 @@ export async function loadShapes({ cfg, bpDir, overrides, log }) {
       id, name, file: posix(path.relative(bpDir, file)), json,
       texturable, defaultRender,
       transform: { rotate: ov.rotate ?? rotate, position: ov.position ?? position },
-      connections,
+      connections, orient,
       lootPath: comps["minecraft:loot"] ?? `${cfg.blocks.lootDir}/${name}.json`,
       customComponents: [
         ...(comps["minecraft:custom_components"] ?? []),

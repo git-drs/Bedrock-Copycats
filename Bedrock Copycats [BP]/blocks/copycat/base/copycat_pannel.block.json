@@ -6,20 +6,21 @@
             "menu_category": {
                 "category": "construction"
             },
-            "traits": {
-                "minecraft:placement_position": {
-                    "enabled_states": [
-                        "minecraft:block_face"
-                    ]
-                },
-                "minecraft:placement_direction": {
-                    "enabled_states": [
-                        "minecraft:cardinal_direction"
-                    ]
-                }
+            "states": {
+                "cc:axis": [
+                    "y",
+                    "x",
+                    "z"
+                ],
+                "cc:layer": [
+                    "neg",
+                    "mid",
+                    "pos"
+                ]
             }
         },
         "components": {
+            "cc:orient": {},
             "minecraft:collision_box": {
                 "origin": [
                     -8,
@@ -28,8 +29,8 @@
                 ],
                 "size": [
                     16,
-                    16,
-                    3
+                    3,
+                    16
                 ]
             },
             "minecraft:selection_box": {
@@ -40,8 +41,8 @@
                 ],
                 "size": [
                     16,
-                    16,
-                    3
+                    3,
+                    16
                 ]
             },
             "minecraft:destructible_by_mining": {
@@ -88,7 +89,7 @@
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 30
             },
-            "minecraft:geometry": "geometry.copycat_pannel",
+            "minecraft:geometry": "geometry.copycat_pannel_y_neg",
             "minecraft:material_instances": {
                 "*": {
                     "texture": "copycat_base",
@@ -109,15 +110,9 @@
         },
         "permutations": [
             {
-                "condition": "q.block_state('minecraft:block_face') == 'south' || (!q.block_state('minecraft:block_face') && q.block_state('minecraft:cardinal_direction') == 'north')",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:layer') == 'neg'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            0,
-                            0
-                        ]
-                    },
+                    "minecraft:geometry": "geometry.copycat_pannel_y_neg",
                     "minecraft:collision_box": {
                         "origin": [
                             -8,
@@ -126,8 +121,8 @@
                         ],
                         "size": [
                             16,
-                            16,
-                            3
+                            3,
+                            16
                         ]
                     },
                     "minecraft:selection_box": {
@@ -138,58 +133,136 @@
                         ],
                         "size": [
                             16,
-                            16,
-                            3
+                            3,
+                            16
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:block_face') == 'north' || (!q.block_state('minecraft:block_face') && q.block_state('minecraft:cardinal_direction') == 'south')",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:layer') == 'mid'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            180,
-                            0
+                    "minecraft:geometry": "geometry.copycat_pannel_y_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            6.5,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            3,
+                            16
                         ]
                     },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            6.5,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            3,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:layer') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_pannel_y_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            13,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            3,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            13,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            3,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:layer') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_pannel_x_neg",
                     "minecraft:collision_box": {
                         "origin": [
                             -8,
                             0,
-                            5
+                            -8
                         ],
                         "size": [
+                            3,
                             16,
-                            16,
-                            3
+                            16
                         ]
                     },
                     "minecraft:selection_box": {
                         "origin": [
                             -8,
                             0,
-                            5
+                            -8
                         ],
                         "size": [
+                            3,
                             16,
-                            16,
-                            3
+                            16
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:block_face') == 'west' || (!q.block_state('minecraft:block_face') && q.block_state('minecraft:cardinal_direction') == 'east')",
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:layer') == 'mid'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            270,
-                            0
+                    "minecraft:geometry": "geometry.copycat_pannel_x_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -1.5,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            3,
+                            16,
+                            16
                         ]
                     },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -1.5,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            3,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:layer') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_pannel_x_pos",
                     "minecraft:collision_box": {
                         "origin": [
                             5,
@@ -217,15 +290,9 @@
                 }
             },
             {
-                "condition": "q.block_state('minecraft:block_face') == 'east' || (!q.block_state('minecraft:block_face') && q.block_state('minecraft:cardinal_direction') == 'west')",
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:layer') == 'neg'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
-                            90,
-                            0
-                        ]
-                    },
+                    "minecraft:geometry": "geometry.copycat_pannel_z_neg",
                     "minecraft:collision_box": {
                         "origin": [
                             -8,
@@ -233,9 +300,9 @@
                             -8
                         ],
                         "size": [
-                            3,
                             16,
-                            16
+                            16,
+                            3
                         ]
                     },
                     "minecraft:selection_box": {
@@ -245,9 +312,69 @@
                             -8
                         ],
                         "size": [
-                            3,
                             16,
-                            16
+                            16,
+                            3
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:layer') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_pannel_z_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -1.5
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            3
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -1.5
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            3
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:layer') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_pannel_z_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            5
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            3
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            5
+                        ],
+                        "size": [
+                            16,
+                            16,
+                            3
                         ]
                     }
                 }

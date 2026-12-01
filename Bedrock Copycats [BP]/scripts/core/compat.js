@@ -5,7 +5,7 @@ import { world, system } from "@minecraft/server";
 /**
  * Subscribe to "player used/interacted with a block". Works with both the older
  * world.beforeEvents.itemUseOn and the newer world.beforeEvents.playerInteractWithBlock.
- * handler receives { player, block, face, item, cancel() }.
+ * handler receives { player, block, face, faceLocation, item, cancel() }.
  */
 export function onBlockInteract(handler) {
   const evt = world.beforeEvents.playerInteractWithBlock ?? world.beforeEvents.itemUseOn;
@@ -15,6 +15,7 @@ export function onBlockInteract(handler) {
       player: e.player ?? e.source,
       block: e.block,
       face: e.blockFace,
+      faceLocation: e.faceLocation, // where on that face the player clicked (0..1 within the block)
       item: e.itemStack,
       cancel: () => { e.cancel = true; },
     });

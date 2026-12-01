@@ -25,8 +25,10 @@ export const listVariantTypes = () => [...variants.keys()];
 
 export const isTransformable = (typeId) => {
   const s = isBaseShape(typeId) ? REGISTRY.shapes[typeId] : null;
-  return !!s && (s.rotate || s.position);
+  return !!s && (s.rotate || s.position || !!s.orient);
 };
+/** "beam" | "panel" for shapes with sub-block placement (cc:axis + offsets), else null. Accepts a base or textured block/item id. */
+export const getOrient = (typeId) => REGISTRY.shapes[getShapeId(typeId)]?.orient ?? null;
 export const canRotate = (typeId) => !!REGISTRY.shapes[typeId]?.rotate;
 export const canChangePosition = (typeId) => !!REGISTRY.shapes[typeId]?.position;
 

@@ -1,25 +1,31 @@
 {
-    "format_version": "1.21.60",
+    "format_version": "1.21.70",
     "minecraft:block": {
         "description": {
             "identifier": "cc:copycat_beam",
             "menu_category": {
                 "category": "construction"
             },
-            "traits": {
-                "minecraft:placement_direction": {
-                    "enabled_states": [
-                        "minecraft:cardinal_direction"
-                    ]
-                },
-                "minecraft:placement_position": {
-                    "enabled_states": [
-                        "minecraft:block_face"
-                    ]
-                }
+            "states": {
+                "cc:axis": [
+                    "y",
+                    "x",
+                    "z"
+                ],
+                "cc:off_a": [
+                    "mid",
+                    "neg",
+                    "pos"
+                ],
+                "cc:off_b": [
+                    "mid",
+                    "neg",
+                    "pos"
+                ]
             }
         },
         "components": {
+            "cc:orient": {},
             "minecraft:collision_box": {
                 "origin": [
                     -4,
@@ -88,7 +94,7 @@
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 30
             },
-            "minecraft:geometry": "geometry.copycat_beam",
+            "minecraft:geometry": "geometry.copycat_beam_y_mid_mid",
             "minecraft:material_instances": {
                 "*": {
                     "texture": "copycat_base",
@@ -110,73 +116,811 @@
         },
         "permutations": [
             {
-                "condition": "q.block_state('minecraft:cardinal_direction') == 'north' ",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'mid'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
+                    "minecraft:geometry": "geometry.copycat_beam_y_mid_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_y_mid_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_y_mid_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
                             0,
                             0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
                         ]
-                    }
-                }
-            },
-            {
-                "condition": "q.block_state('minecraft:cardinal_direction') == 'south' ",
-                "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
-                            90,
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
                             0,
                             0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:cardinal_direction') == 'east' ",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'mid'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
+                    "minecraft:geometry": "geometry.copycat_beam_y_neg_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
                             0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
                             0,
-                            90
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:cardinal_direction') == 'west' ",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'neg'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
+                    "minecraft:geometry": "geometry.copycat_beam_y_neg_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
                             0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
                             0,
-                            90
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:block_face') == 'up' ",
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'pos'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
+                    "minecraft:geometry": "geometry.copycat_beam_y_neg_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_y_pos_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_y_pos_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'y' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_y_pos_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
                             0,
                             0,
                             0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            0,
+                            0
+                        ],
+                        "size": [
+                            8,
+                            16,
+                            8
                         ]
                     }
                 }
             },
             {
-                "condition": "q.block_state('minecraft:block_face') == 'down' ",
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'mid'",
                 "components": {
-                    "minecraft:transformation": {
-                        "rotation": [
+                    "minecraft:geometry": "geometry.copycat_beam_x_mid_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_mid_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_mid_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_neg_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
                             0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_neg_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_neg_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
                             0,
                             0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_pos_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -4
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_pos_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'x' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_x_pos_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            0
+                        ],
+                        "size": [
+                            16,
+                            8,
+                            8
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_mid_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_mid_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'mid' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_mid_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -4,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -4,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_neg_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_neg_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'neg' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_neg_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            -8,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'mid'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_pos_mid",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            4,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'neg'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_pos_neg",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            0,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('cc:axis') == 'z' && q.block_state('cc:off_a') == 'pos' && q.block_state('cc:off_b') == 'pos'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_beam_z_pos_pos",
+                    "minecraft:collision_box": {
+                        "origin": [
+                            0,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
+                        ]
+                    },
+                    "minecraft:selection_box": {
+                        "origin": [
+                            0,
+                            8,
+                            -8
+                        ],
+                        "size": [
+                            8,
+                            8,
+                            16
                         ]
                     }
                 }
