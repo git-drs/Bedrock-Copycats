@@ -7,6 +7,7 @@ import { handleTexturing } from "./systems/texturing.js";
 import { handleWrench } from "./systems/wrench.js";
 import { runVersionCheck } from "./systems/versionCheck.js";
 import { initLadderSystem } from "./systems/ladder.js";
+import { initPrinterSystem } from "./systems/printer/index.js";
 import "./systems/trapdoor.js";
 import "./systems/fence_gate.js";
 import "./systems/door.js";
@@ -19,13 +20,7 @@ import "./systems/connections.js";
 export * from "./api.js";
 
 initLadderSystem();
-
-const INTERACTIVE_SHAPES = new Set([
-  "cc:copycat_door",
-  "cc:copycat_trapdoor",
-  "cc:copycat_fence_gate",
-  "cc:copycat_button",
-]);
+initPrinterSystem();
 
 onBlockInteract((ctx) => {
   if (!ctx.block?.typeId || !ctx.player?.id) return;
@@ -37,12 +32,9 @@ onBlockInteract((ctx) => {
   if (isWrench) {
     handleWrench(ctx);
   } else if (isEmptyHand) {
-    const shapeId = getShapeId(ctx.block.typeId);
-    if (ctx.player.isSneaking) {
-      handleWrench(ctx);
-    } else if (isVariant(ctx.block.typeId) && !INTERACTIVE_SHAPES.has(shapeId)) {
-      handleWrench(ctx);
-    }
+    // Sneak + empty hand picks the block up. A plain empty-hand click does nothing, so a stray
+    // click can no longer strip a texture (resetting a texture needs the wrench).
+    if (ctx.player.isSneaking) handleWrench(ctx);
   } else {
     handleTexturing(ctx);
   }
