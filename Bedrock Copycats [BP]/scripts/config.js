@@ -8,6 +8,17 @@ export const TOGGLE_COMPONENT = "cc:toggleable"; // custom component on the trap
 /** Allow applying a different material to a block that is already textured. Default false: copycats cannot be retextured once textured (must be reset with a wrench first). */
 export const ALLOW_RETEXTURE = false;
 
+// Beam placement reads where you aimed from the click's faceLocation. On an axis where the clicked block's world coordinate is
+// negative the game reports that fraction mirrored (1 - the real one), so placement came out right in one part of the world and
+// wrong in another. true undoes that per axis, using the block's own coordinate.
+export const FIX_NEGATIVE_FACE_LOCATION = true;
+// Panels (and beam offsets) across the x axis come out mirrored in game: placed against an east face they were drawn on the
+// far side of the cell, not against the face (the saved state was the intended one). true mirrors the x offset when the new
+// block hugs the face you aimed at. If east / west panels ever land on the far side again, set this back to false.
+export const FLIP_PANEL_X = true;
+// Show what the last placement saw on the action bar (face, where you aimed, what it chose). For reporting problems.
+export const DEBUG_PLACEMENT = true;
+
 /** Cooldowns in ticks (stops the double-fire of interact events). */
 export const COOLDOWN_TICKS = { texture: 20, wrench: 10, transform: 10 };
 

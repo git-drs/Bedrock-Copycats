@@ -6,14 +6,14 @@
 //               Position click a side -> slide it one step (low / middle / high) along that side's axis
 //             The action bar shows the mode and what the block turned into.
 import { world, system } from "@minecraft/server";
-import { WRENCH_ID, SOUNDS, COOLDOWN_TICKS } from "../config.js";
+import { WRENCH_ID, SOUNDS, COOLDOWN_TICKS, FIX_NEGATIVE_FACE_LOCATION, FLIP_PANEL_X, DEBUG_PLACEMENT } from "../config.js";
 import { onBlockInteract, onStartup } from "../core/compat.js";
 import { getOrient, getShapeId } from "../core/registry.js";
 import { permutationFrom } from "../core/blockStates.js";
 import { tryCooldown } from "../core/cooldown.js";
 import { playSound } from "../core/sound.js";
 import {
-  SIDE_NAMES, beamFromStates, panelFromStates, beamStates, panelStates, placeBeam, placePanel,
+  SIDE_NAMES, localFromFaceLocation, beamFromStates, panelFromStates, beamStates, panelStates, placeBeam, placePanel,
   wrenchBeam, wrenchPanel, describeBeam, describePanel,
 } from "../core/orient.js";
 import { DIRECTIONS, neighborAt, updateWithNeighbors } from "./connections.js";
@@ -48,13 +48,8 @@ const clicks = new Map();
 /** player id -> tick of the last wrench-on-block click (so using it on a block does not flip the mode too) */
 const wrenchOnBlock = new Map();
 
-/** Click point inside the clicked block, 0..1. The API gives it block-relative; if it ever comes back in world space, convert. */
-function localPoint(faceLocation, loc) {
-  if (!faceLocation) return { x: 0.5, y: 0.5, z: 0.5 };
-  const { x, y, z } = faceLocation;
-  const unit = [x, y, z].every((v) => v >= -1e-6 && v <= 1 + 1e-6);
-  return unit ? { x, y, z } : { x: x - loc.x, y: y - loc.y, z: z - loc.z };
-}
+/** Click point inside the clicked block, 0..1, in the space the states use (see localFromFaceLocation for the game quirks undone). */
+const localPoint = (faceLocation, loc) => localFromFaceLocation(faceLocation, loc, { fixNegative: FIX_NEGATIVE_FACE_LOCATION, mirrorX: FLIP_PANEL_X });
 
 onBlockInteract((ctx) => {
   const id = ctx.player?.id;
@@ -112,6 +107,7 @@ const OrientComponent = {
           face,
           local: click?.local ?? { x: 0.5, y: 0.5, z: 0.5 },
           clicked,
+          mirrorX: FLIP_PANEL_X,
           // a beam already sitting in line (the cell before / after, along the new beam's axis)
           lineNeighbour: (axis) => {
             for (const dir of SIDE_NAMES[axis]) {
@@ -123,7 +119,16 @@ const OrientComponent = {
         });
         states = beamStates(beam);
       } else {
-        states = panelStates(placePanel({ face, clicked }));
+        states = panelStates(placePanel({ face, clicked, mirrorX: FLIP_PANEL_X }));
+      }
+
+      if (DEBUG_PLACEMENT) {
+        const l = click?.local;
+        const aim = l ? `${l.x.toFixed(2)},${l.y.toFixed(2)},${l.z.toFixed(2)}` : "no click";
+        const at = click?.loc ? `${click.loc.x},${click.loc.y},${click.loc.z}` : "?";
+        const info = `§7[${kind}] face §f${face} §7at §f${at} §7aim §f${aim} §7-> §f${Object.values(states).join("/")}`;
+        const player = event.player;
+        system.run(() => bar(player, info)); // before-events are read-only, so show it next tick
       }
 
       let next = perm;
@@ -149,13 +154,13 @@ export function wrenchOrient(player, target, face) {
 
   let next, text;
   if (kind === "beam") {
-    const n = wrenchBeam(beamFromStates(states), face, mode);
+    const n = wrenchBeam(beamFromStates(states), face, mode, FLIP_PANEL_X);
     next = beamStates(n);
-    text = describeBeam(n);
+    text = describeBeam(n, FLIP_PANEL_X);
   } else {
-    const n = wrenchPanel(panelFromStates(states), face, mode);
+    const n = wrenchPanel(panelFromStates(states), face, mode, FLIP_PANEL_X);
     next = panelStates(n);
-    text = describePanel(n);
+    text = describePanel(n, FLIP_PANEL_X);
   }
 
   target.setPermutation(permutationFrom(target.permutation, typeId, next));

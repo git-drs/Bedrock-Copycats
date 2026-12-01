@@ -14,9 +14,7 @@ Placing a beam, where you click decides:
 | you click | you get |
 |---|---|
 | top / bottom face (centre, edge, corner) | upright beam in the middle / on that edge / in that corner |
-| wall face, centre | beam pointing out of the wall, in the middle |
-| wall face, left/right edge or a corner | upright post on that edge / corner, against the wall |
-| wall face, top/bottom edge | horizontal beam along that edge of the cube, against the wall |
+| wall face (any of its 9 spots) | horizontal beam pointing out of the wall, exactly where you aim: middle, side-middle (up / down / left / right) or corner (e.g. up + south) |
 | the end of a beam | the same beam continued (same axis and position) |
 | the edge of a panel | a beam running along that panel edge, flush with the panel (wall post, floor rim) |
 
