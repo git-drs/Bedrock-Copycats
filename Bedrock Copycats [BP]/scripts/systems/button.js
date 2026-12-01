@@ -1,6 +1,8 @@
-// systems/button.js - placement facing + press for copycat button (20-tick release via minecraft:tick)
+// systems/button.js - 30-tick pulse timer for copycat button
+import { system } from "@minecraft/server";
 import { onStartup } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
+import { getShapeId } from "../core/registry.js";
 
 /** Pick cc:facing from the clicked face; floor and ceiling buttons also follow where the player looks. */
 function facingFor(face, yaw) {
@@ -23,24 +25,30 @@ const ButtonComponent = {
   onPlayerInteract({ block, dimension }) {
     try {
       if (block.permutation.getState("cc:powered")) return;
+
       block.setPermutation(block.permutation.withState("cc:powered", true));
       playSound(dimension, block.location, { sound: "power.on", volume: 0.8, pitch: 0.6 });
-      // The 20-tick (1.0 s) release is a one-shot `minecraft:tick` on the powered permutations, so it
-      // survives a world reload (a runTimeout would be lost and leave the button stuck pressed).
+
+      const loc = { x: block.location.x, y: block.location.y, z: block.location.z };
+      const dim = dimension;
+
+      // 30-tick pulse timer (1.5 seconds, vanilla wooden button pulse)
+      system.runTimeout(() => {
+        try {
+          const current = dim.getBlock(loc);
+          if (!current || getShapeId(current.typeId) !== "cc:copycat_button") return;
+          if (current.permutation.getState("cc:powered")) {
+            current.setPermutation(current.permutation.withState("cc:powered", false));
+            playSound(dim, loc, { sound: "power.off", volume: 0.7, pitch: 0.5 });
+          }
+        } catch (e) {
+          console.error(`[copycat] button timeout failed: ${e}`);
+        }
+      }, 30);
     } catch (e) {
       console.warn(`[copycat] button onPlayerInteract failed: ${e}`);
     }
-  },
-
-  onTick({ block, dimension }) {
-    try {
-      if (!block.permutation.getState("cc:powered")) return;
-      block.setPermutation(block.permutation.withState("cc:powered", false));
-      playSound(dimension, block.location, { sound: "power.off", volume: 0.7, pitch: 0.5 });
-    } catch (e) {
-      console.warn(`[copycat] button onTick failed: ${e}`);
-    }
-  },
+  }
 };
 
 onStartup((e) => {

@@ -3,24 +3,9 @@ import {
   addExternalVariant, canChangePosition, canRotate, getGroupId, getShapeId, isBaseShape, isTransformable, listExternalVariants,
   listMaterialItems, listShapeIds, registryMeta, resolveTexture, MATERIAL_STATE, getMaterialItem, getShape,
 } from "./core/registry.js";
-import {
-  registerConnectionRule,
-  registerNeighborHandler,
-  refreshAround,
-  updateWithNeighbors,
-  findConnectedNetwork,
-  neighborAt,
-} from "./systems/connections.js";
+import { registerConnectionRule } from "./systems/connections.js";
 
-export {
-  registerConnectionRule,
-  registerNeighborHandler,
-  refreshAround,
-  updateWithNeighbors,
-  findConnectedNetwork,
-  neighborAt,
-  registryMeta,
-};
+export { registerConnectionRule, registryMeta };
 
 export const getBlockTransformCapabilities = (blockType) => ({
   canRotate: canRotate(blockType),

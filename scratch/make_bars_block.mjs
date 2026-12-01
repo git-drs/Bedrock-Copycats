@@ -141,7 +141,7 @@ const perms = [
 ];
 
 const blockJson = {
-  format_version: "1.21.120",
+  format_version: "1.21.70",
   "minecraft:block": {
     description: {
       identifier: "cc:copycat_bars",
@@ -157,10 +157,6 @@ const blockJson = {
       "minecraft:collision_box": { "origin": [-1, 0, -1], "size": [2, 16, 2] },
       "minecraft:selection_box": { "origin": [-1, 0, -1], "size": [2, 16, 2] },
       "minecraft:geometry": { "identifier": "geometry.copycat_bars_post" },
-      "minecraft:item_visual": {
-        "geometry": "geometry.copycat_bars_straight",
-        "material_instances": { "*": { "texture": "copycat_base", "render_method": "alpha_test" } }
-      },
       "minecraft:material_instances": { "*": { "texture": "copycat_base", "render_method": "alpha_test" } },
       "tag:bars": {},
       "tag:iron_bars": {},
