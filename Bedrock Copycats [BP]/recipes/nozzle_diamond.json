@@ -1,0 +1,15 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": { "identifier": "cc:nozzle_diamond" },
+		"tags": ["crafting_table"],
+		"pattern": ["D D", "DND", " B "],
+		"key": {
+			"D": { "item": "minecraft:diamond" },
+			"N": { "item": "cc:nozzle_gold" },
+			"B": { "item": "minecraft:blaze_powder" }
+		},
+		"unlock": [{ "item": "cc:nozzle_gold" }],
+		"result": { "item": "cc:nozzle_diamond", "count": 1 }
+	}
+}

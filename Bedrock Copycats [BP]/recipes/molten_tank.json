@@ -1,0 +1,14 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": { "identifier": "cc:molten_tank" },
+		"tags": ["crafting_table"],
+		"pattern": ["CGC", "G G", "CGC"],
+		"key": {
+			"C": { "item": "minecraft:copper_ingot" },
+			"G": { "item": "minecraft:glass" }
+		},
+		"unlock": [{ "item": "minecraft:copper_ingot" }],
+		"result": { "item": "cc:molten_tank", "count": 1 }
+	}
+}
