@@ -1,55 +1,48 @@
-// systems/pressurePlate.js - entity step detection and unpress timeout for copycat pressure plate
-import { world, system } from "@minecraft/server";
+// systems/pressurePlate.js - copycat pressure plate (wooden-plate rules: any entity presses it).
+// Redstone power comes from minecraft:redstone_producer on the powered permutation. A looping minecraft:tick
+// polls for entities on the plate (pressing it when occupied and releasing it once clear), surviving reloads.
 import { onStartup } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
-import { getShapeId } from "../core/registry.js";
+import { checkPlacement } from "./support.js";
 
-const activePlates = new Map(); // key -> { dimId, x, y, z }
+function entitiesOn(block) {
+  const { x, y, z } = block.location;
+  const cx = x + 0.5;
+  const cz = z + 0.5;
+  try {
+    for (const entity of block.dimension.getEntities({ location: { x: cx, y, z: cz }, maxDistance: 1.5 })) {
+      const p = entity.location;
+      if (Math.abs(p.x - cx) <= 0.7 && Math.abs(p.z - cz) <= 0.7 && p.y >= y - 0.1 && p.y <= y + 0.35) {
+        return true;
+      }
+    }
+    return false;
+  } catch (e) {
+    console.warn(`[copycat] plate entity query failed: ${e}`);
+    return false;
+  }
+}
+
+function setPowered(block, powered) {
+  block.setPermutation(block.permutation.withState("cc:powered", powered));
+  playSound(block.dimension, block.location, { sound: "random.click", volume: 0.3, pitch: powered ? 0.8 : 0.7 });
+}
 
 const PressurePlateComponent = {
-  onStepOn({ block, dimension }) {
+  beforeOnPlayerPlace(event) {
+    checkPlacement(event);
+  },
+
+  onTick({ block }) {
     try {
-      if (!block.permutation.getState("cc:powered")) {
-        block.setPermutation(block.permutation.withState("cc:powered", true));
-        playSound(dimension, block.location, { sound: "power.on", volume: 0.8, pitch: 0.6 });
-      }
-      const key = `${dimension.id}|${block.location.x}|${block.location.y}|${block.location.z}`;
-      activePlates.set(key, { dimId: dimension.id, ...block.location });
+      const powered = block.permutation.getState("cc:powered");
+      const occupied = entitiesOn(block);
+      if (!powered && occupied) setPowered(block, true);
+      else if (powered && !occupied) setPowered(block, false);
     } catch (e) {
-      console.warn(`[copycat] plate onStepOn failed: ${e}`);
+      console.warn(`[copycat] plate tick failed: ${e}`);
     }
-  }
+  },
 };
 
-onStartup((e) => {
-  e.blockComponentRegistry.registerCustomComponent("cc:pressure_plate", PressurePlateComponent);
-
-  system.runInterval(() => {
-    if (activePlates.size === 0) return;
-
-    for (const [key, loc] of activePlates.entries()) {
-      try {
-        const dimension = world.getDimension(loc.dimId);
-        const block = dimension.getBlock(loc);
-        if (!block || getShapeId(block.typeId) !== "cc:copycat_pressure_plate") {
-          activePlates.delete(key);
-          continue;
-        }
-
-        // Query entities on top of the plate
-        const entities = dimension.getEntities({
-          location: { x: loc.x + 0.1, y: loc.y, z: loc.z + 0.1 },
-          volume: { x: 0.8, y: 0.5, z: 0.8 }
-        });
-
-        if (entities.length === 0) {
-          block.setPermutation(block.permutation.withState("cc:powered", false));
-          playSound(dimension, loc, { sound: "power.off", volume: 0.7, pitch: 0.5 });
-          activePlates.delete(key);
-        }
-      } catch {
-        activePlates.delete(key);
-      }
-    }
-  }, 5);
-});
+onStartup((e) => e.blockComponentRegistry.registerCustomComponent("cc:pressure_plate", PressurePlateComponent));

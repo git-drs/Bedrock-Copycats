@@ -239,3 +239,15 @@ For each block, the full lifecycle is:
 
 
 
+
+- **Step 30 (2026-12-01)**: Rotation, connection, support and redstone pass:
+  1. **Stairs**: upside-down stairs use the mirrored corner geometry (a top stair is the bottom model turned 180° around its facing axis, which swaps left/right), so top stairs now join correctly.
+  2. **Bars**: one explicit model per connection set (`geometry.copycat_bars_<nsew>`, no rotation), world-space collision per arm. The old tee permutations pointed at a model with the wrong arms.
+  3. **Hitboxes**: `minecraft:transformation` rotates collision/selection boxes too, so ladder, step and fence gate boxes are now written in the model's own (north) frame. Before, they were pre-rotated and got rotated twice.
+  4. **Ladder**: east/west rotations fixed, side faces only, needs a solid wall, climbing driven by input (W into the ladder / jump → Levitation II, otherwise Slow Falling), refreshed every 3 ticks for smooth motion.
+  5. **Step**: geometry moved to the north edge; `cardinal_direction` = edge. Placing against a block hugs that block, placing on a floor or ceiling uses the far edge. The wrench rotates it.
+  6. **Items**: `minecraft:item_visual` for door (both halves), fence, wall, bars and button (`copycat_items.geo.json`).
+  7. **Redstone**: `minecraft:redstone_producer` on powered button/plate permutations; plate/button/ladder/lantern/door are non-conductors.
+  8. **Support** (`systems/support.js`): buttons, ladders, lanterns, plates and doors refuse unsupported placement and pop off (dropping the item and its material) when their support goes.
+  9. **Removed** `cc:copycat_vertical_slab`.
+  10. **Scripts**: shared `isCreative`/`mainhandId`/`consumeHeldItem` helpers, tick-based cooldowns, cached connection configs, vanilla fence/wall/bars/pane connections via `allowList`.

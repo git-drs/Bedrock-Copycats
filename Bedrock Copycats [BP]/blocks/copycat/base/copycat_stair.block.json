@@ -121,7 +121,7 @@
         },
         "permutations": [
             {
-                "condition": "q.block_state('cc:stair_shape') == 'straight'",
+                "condition": "q.block_state('cc:stair_shape') == 'straight' && q.block_state('minecraft:vertical_half') == 'bottom'",
                 "components": {
                     "minecraft:geometry": "geometry.copycat_stair",
                     "minecraft:collision_box": [
@@ -153,7 +153,7 @@
                 }
             },
             {
-                "condition": "q.block_state('cc:stair_shape') == 'inner_left'",
+                "condition": "q.block_state('cc:stair_shape') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
                 "components": {
                     "minecraft:geometry": "geometry.copycat_stair_inner_left",
                     "minecraft:collision_box": [
@@ -197,7 +197,7 @@
                 }
             },
             {
-                "condition": "q.block_state('cc:stair_shape') == 'inner_right'",
+                "condition": "q.block_state('cc:stair_shape') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
                 "components": {
                     "minecraft:geometry": "geometry.copycat_stair_inner_right",
                     "minecraft:collision_box": [
@@ -241,7 +241,7 @@
                 }
             },
             {
-                "condition": "q.block_state('cc:stair_shape') == 'outer_left'",
+                "condition": "q.block_state('cc:stair_shape') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
                 "components": {
                     "minecraft:geometry": "geometry.copycat_stair_outer_left",
                     "minecraft:collision_box": [
@@ -273,7 +273,7 @@
                 }
             },
             {
-                "condition": "q.block_state('cc:stair_shape') == 'outer_right'",
+                "condition": "q.block_state('cc:stair_shape') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
                 "components": {
                     "minecraft:geometry": "geometry.copycat_stair_outer_right",
                     "minecraft:collision_box": [
@@ -294,6 +294,190 @@
                                 0,
                                 8,
                                 0
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('cc:stair_shape') == 'straight' && q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_stair",
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                0,
+                                8,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('cc:stair_shape') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_stair_inner_right",
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                0,
+                                8,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -8,
+                                8,
+                                0
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('cc:stair_shape') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_stair_inner_left",
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                0,
+                                8,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                -8,
+                                8,
+                                -8
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('cc:stair_shape') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_stair_outer_right",
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                0,
+                                8,
+                                0
+                            ],
+                            "size": [
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "condition": "q.block_state('cc:stair_shape') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'top'",
+                "components": {
+                    "minecraft:geometry": "geometry.copycat_stair_outer_left",
+                    "minecraft:collision_box": [
+                        {
+                            "origin": [
+                                -8,
+                                0,
+                                -8
+                            ],
+                            "size": [
+                                16,
+                                8,
+                                16
+                            ]
+                        },
+                        {
+                            "origin": [
+                                0,
+                                8,
+                                -8
                             ],
                             "size": [
                                 8,

@@ -1,10 +1,11 @@
 // systems/fence_gate.js - interactive fence gate open/close and wall-lowering sync
-import { onStartup } from "../core/compat.js";
+import { onStartup, mainhandId } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
 import { getShapeId } from "../core/registry.js";
 import { WRENCH_ID } from "../config.js";
+import { registerNeighborHandler } from "./connections.js";
 
-function checkInWall(block) {
+export function checkInWall(block) {
   try {
     const dim = block.dimension;
     const loc = block.location;
@@ -22,12 +23,7 @@ function checkInWall(block) {
 
 const FenceGateComponent = {
   onPlayerInteract({ block, dimension, player }) {
-    // If player is holding a wrench, don't toggle open/close
-    try {
-      const equippable = player.getComponent("minecraft:equippable");
-      const mainhand = equippable?.getEquipment("Mainhand");
-      if (mainhand?.typeId === WRENCH_ID) return;
-    } catch {}
+    if (mainhandId(player) === WRENCH_ID) return; // the wrench rotates instead of toggling
 
     const perm = block.permutation;
     const currentlyOpen = perm.getState("cc:open");
@@ -35,20 +31,14 @@ const FenceGateComponent = {
 
     let newPerm = perm.withState("cc:open", open);
 
-    // If opening, swing away from player
+    // Swing away from the player. The open model swings toward +z when facing north (rotation 0),
+    // so "north"/"west" swing south/east and "south"/"east" swing north/west.
     if (open && player) {
-      const pLoc = player.location;
-      const bLoc = block.location;
+      const p = player.location, b = block.location;
       const cardinal = perm.getState("minecraft:cardinal_direction");
-      if (cardinal === "north" && pLoc.z < bLoc.z) {
-        newPerm = newPerm.withState("minecraft:cardinal_direction", "south");
-      } else if (cardinal === "south" && pLoc.z > bLoc.z + 1) {
-        newPerm = newPerm.withState("minecraft:cardinal_direction", "north");
-      } else if (cardinal === "west" && pLoc.x < bLoc.x) {
-        newPerm = newPerm.withState("minecraft:cardinal_direction", "east");
-      } else if (cardinal === "east" && pLoc.x > bLoc.x + 1) {
-        newPerm = newPerm.withState("minecraft:cardinal_direction", "west");
-      }
+      const alongZ = cardinal === "north" || cardinal === "south";
+      const facing = alongZ ? (p.z < b.z + 0.5 ? "north" : "south") : (p.x < b.x + 0.5 ? "west" : "east");
+      newPerm = newPerm.withState("minecraft:cardinal_direction", facing);
     }
 
     // Check in_wall state
@@ -67,4 +57,15 @@ const FenceGateComponent = {
 
 onStartup((e) => {
   e.blockComponentRegistry.registerCustomComponent("cc:fence_gate", FenceGateComponent);
+});
+
+registerNeighborHandler("cc:copycat_fence_gate", (block) => {
+  try {
+    const want = checkInWall(block);
+    if (block.permutation.getState("cc:in_wall") !== want) {
+      block.setPermutation(block.permutation.withState("cc:in_wall", want));
+    }
+  } catch (e) {
+    console.warn(`[copycat] gate update failed: ${e}`);
+  }
 });

@@ -25,9 +25,7 @@
 			}
 		},
 		"components": {
-			"minecraft:custom_components": [
-				"cc:door"
-			],
+			"cc:door": {},
 			"minecraft:collision_box": {
 				"origin": [
 					-8,
@@ -68,7 +66,22 @@
 			"minecraft:destructible_by_explosion": {
 				"explosion_resistance": 15
 			},
-			"minecraft:loot": "loot_tables/blocks/copycat_door.json"
+			"minecraft:loot": "loot_tables/blocks/copycat_door.json",
+			"minecraft:item_visual": {
+				"geometry": {
+					"identifier": "geometry.copycat_door_item"
+				},
+				"material_instances": {
+					"*": {
+						"texture": "copycat_base",
+						"render_method": "alpha_test"
+					}
+				}
+			},
+			"minecraft:redstone_conductivity": {
+				"redstone_conductor": false,
+				"allows_wire_to_step_down": true
+			}
 		},
 		"permutations": [
 			{
@@ -183,6 +196,12 @@
 							0
 						]
 					}
+				}
+			},
+			{
+				"condition": "q.block_state('cc:half') == 'upper'",
+				"components": {
+					"minecraft:loot": "loot_tables/blocks/copycat_door_upper.json"
 				}
 			}
 		]

@@ -30,23 +30,28 @@ export const SOUNDS = {
  *   self      connect to the same shape (textured variants count as the same shape)
  *   tag       connect to blocks having `tag`
  *   whitelist connect to the shapes/blocks in allowList
- *   blacklist like tag, but not to blocks whose shape/type id contains a word of denyList
+ *   blacklist never connect to blocks whose shape/type id contains a word of denyList; otherwise connect to blocks
+ *             having `tag` or whose id contains a word of allowList; any other neighbour must be solid and not a
+ *             liquid (so fences ignore water, flowers, carpets, rails...)
  * Shapes with connection states but no rule here default to "self".
  */
 export const CONNECTION_RULES = {
   "cc:copycat_fence": {
     rule: "blacklist",
     tag: "fences",
-    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "grass", "pane"],
+    allowList: ["fence"], // vanilla fences and fence gates (not solid, so they need naming)
+    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "pane", "bars", "sign", "banner", "button", "ladder"],
   },
   "cc:copycat_bars": {
     rule: "blacklist",
     tag: "bars",
-    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "grass"],
+    allowList: ["iron_bars", "_bars", "glass_pane", "_wall"],
+    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "fence", "sign", "banner", "button", "ladder"],
   },
   "cc:copycat_wall": {
     rule: "blacklist",
     tag: "walls",
-    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "grass", "pane"],
+    allowList: ["_wall", "fence_gate", "iron_bars", "_bars", "glass_pane"],
+    denyList: ["slab", "stair", "trapdoor", "pannel", "board", "beam", "lantern", "torch", "layer", "sign", "banner", "button", "ladder"],
   },
 };

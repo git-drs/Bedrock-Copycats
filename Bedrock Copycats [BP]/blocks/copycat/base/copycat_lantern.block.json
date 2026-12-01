@@ -14,9 +14,7 @@
 			}
 		},
 		"components": {
-			"minecraft:custom_components": [
-				"cc:lantern"
-			],
+			"cc:lantern": {},
 			"minecraft:light_emission": 15,
 			"minecraft:geometry": {
 				"identifier": "geometry.copycat_lantern_standing"
@@ -61,7 +59,11 @@
 			"minecraft:destructible_by_explosion": {
 				"explosion_resistance": 15.0
 			},
-			"minecraft:loot": "loot_tables/blocks/copycat_lantern.json"
+			"minecraft:loot": "loot_tables/blocks/copycat_lantern.json",
+			"minecraft:redstone_conductivity": {
+				"redstone_conductor": false,
+				"allows_wire_to_step_down": true
+			}
 		},
 		"permutations": [
 			{

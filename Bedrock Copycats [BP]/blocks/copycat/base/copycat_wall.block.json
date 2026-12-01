@@ -71,7 +71,18 @@
 			"minecraft:destructible_by_explosion": {
 				"explosion_resistance": 30
 			},
-			"minecraft:loot": "loot_tables/blocks/copycat_wall.json"
+			"minecraft:loot": "loot_tables/blocks/copycat_wall.json",
+			"minecraft:item_visual": {
+				"geometry": {
+					"identifier": "geometry.copycat_wall_item"
+				},
+				"material_instances": {
+					"*": {
+						"texture": "copycat_base",
+						"render_method": "alpha_test"
+					}
+				}
+			}
 		},
 		"permutations": [
 			{

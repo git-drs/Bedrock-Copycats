@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.70",
+	"format_version": "1.21.130",
 	"minecraft:block": {
 		"description": {
 			"identifier": "cc:copycat_button",
@@ -24,9 +24,7 @@
 			}
 		},
 		"components": {
-			"minecraft:custom_components": [
-				"cc:button"
-			],
+			"cc:button": {},
 			"minecraft:destructible_by_mining": {
 				"seconds_to_destroy": 0.5
 			},
@@ -56,7 +54,22 @@
 				}
 			},
 			"minecraft:map_color": "#ff7336",
-			"minecraft:loot": "loot_tables/blocks/copycat_button.json"
+			"minecraft:loot": "loot_tables/blocks/copycat_button.json",
+			"minecraft:item_visual": {
+				"geometry": {
+					"identifier": "geometry.copycat_button_item"
+				},
+				"material_instances": {
+					"*": {
+						"texture": "copycat_base",
+						"render_method": "alpha_test"
+					}
+				}
+			},
+			"minecraft:redstone_conductivity": {
+				"redstone_conductor": false,
+				"allows_wire_to_step_down": true
+			}
 		},
 		"permutations": [
 			{
@@ -95,6 +108,26 @@
 							6,
 							1,
 							4
+						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "down",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
 						]
 					}
 				}
@@ -150,6 +183,26 @@
 							90,
 							0
 						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "down",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
+						]
 					}
 				}
 			},
@@ -189,6 +242,26 @@
 							6,
 							1,
 							4
+						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "up",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
 						]
 					}
 				}
@@ -244,6 +317,26 @@
 							90,
 							0
 						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "up",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
+						]
 					}
 				}
 			},
@@ -283,6 +376,26 @@
 							6,
 							4,
 							1
+						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "south",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
 						]
 					}
 				}
@@ -338,6 +451,26 @@
 							90,
 							0
 						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "east",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
+						]
 					}
 				}
 			},
@@ -392,6 +525,26 @@
 							180,
 							0
 						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "north",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
+						]
 					}
 				}
 			},
@@ -445,6 +598,26 @@
 							0,
 							270,
 							0
+						]
+					},
+					"cc:button_tick": {},
+					"minecraft:tick": {
+						"interval_range": [
+							30,
+							30
+						],
+						"looping": false
+					},
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "west",
+						"connected_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
 						]
 					}
 				}

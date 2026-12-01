@@ -20,9 +20,7 @@
 			}
 		},
 		"components": {
-			"minecraft:custom_components": [
-				"cc:layer"
-			],
+			"cc:layer": {},
 			"minecraft:geometry": {
 				"identifier": "geometry.copycat_layer_1"
 			},

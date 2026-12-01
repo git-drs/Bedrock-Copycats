@@ -28,6 +28,31 @@ export function onStartup(handler) {
   evt.subscribe(handler);
 }
 
+/** True if the player is in Creative mode (tolerant of API differences). */
+export function isCreative(player) {
+  try { return String(player?.getGameMode?.()).toLowerCase() === "creative"; } catch { return false; }
+}
+
+/** Type id of the item in the player's main hand, or undefined. */
+export function mainhandId(player) {
+  try { return player?.getComponent("minecraft:equippable")?.getEquipment("Mainhand")?.typeId; } catch { return undefined; }
+}
+
+/** Remove one item of `typeId` from the player's selected slot (no-op in Creative). */
+export function consumeHeldItem(player, typeId) {
+  if (isCreative(player)) return;
+  try {
+    const container = player.getComponent("minecraft:inventory")?.container;
+    if (!container) return;
+    const slot = player.selectedSlotIndex;
+    const held = container.getItem(slot);
+    if (!held || held.typeId !== typeId) return;
+    if (held.amount > 1) { held.amount -= 1; container.setItem(slot, held); } else container.setItem(slot, undefined);
+  } catch (e) {
+    console.warn(`[copycat] could not consume item: ${e}`);
+  }
+}
+
 /** Give an item stack directly to the player inventory, or spawn it at the block location if full. */
 export function giveOrDrop(player, dimension, location, stack) {
   if (!stack) return;

@@ -66,7 +66,18 @@
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 3.0
             },
-            "minecraft:loot": "loot_tables/blocks/copycat_fence.json"
+            "minecraft:loot": "loot_tables/blocks/copycat_fence.json",
+            "minecraft:item_visual": {
+                "geometry": {
+                    "identifier": "geometry.copycat_fence_item"
+                },
+                "material_instances": {
+                    "*": {
+                        "texture": "copycat_base",
+                        "render_method": "alpha_test"
+                    }
+                }
+            }
         },
         "permutations": [
             {

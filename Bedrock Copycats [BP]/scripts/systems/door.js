@@ -1,11 +1,10 @@
 // systems/door.js - 2-block multiblock synchronization for copycat door
 import { world, system, ItemStack } from "@minecraft/server";
-import { onStartup } from "../core/compat.js";
+import { onStartup, mainhandId, isCreative } from "../core/compat.js";
 import { playSound } from "../core/sound.js";
 import { getShapeId } from "../core/registry.js";
 import { WRENCH_ID } from "../config.js";
-
-const breakingDoorGuard = new Set();
+import { checkPlacement } from "./support.js";
 
 export function getDoorSibling(block) {
   try {
@@ -37,6 +36,7 @@ const DoorComponent = {
     event.permutationToPlace = event.permutationToPlace
       .withState("cc:half", "lower")
       .withState("cc:open", false);
+    if (!checkPlacement(event)) return; // vanilla doors need a solid block underneath
 
     // Place upper half on the next tick
     system.runTimeout(() => {
@@ -57,12 +57,7 @@ const DoorComponent = {
   },
 
   onPlayerInteract({ block, dimension, player }) {
-    // If player is holding a wrench, let wrench system handle it
-    try {
-      const equippable = player.getComponent("minecraft:equippable");
-      const mainhand = equippable?.getEquipment("Mainhand");
-      if (mainhand?.typeId === WRENCH_ID) return;
-    } catch {}
+    if (mainhandId(player) === WRENCH_ID) return; // the wrench system handles it
 
     const perm = block.permutation;
     const currentlyOpen = perm.getState("cc:open");
@@ -93,12 +88,6 @@ world.afterEvents.playerBreakBlock.subscribe((event) => {
   const shape = getShapeId(brokenBlockPermutation.type.id);
   if (shape !== "cc:copycat_door") return;
 
-  const key = `${block.location.x},${block.location.y},${block.location.z}`;
-  if (breakingDoorGuard.has(key)) {
-    breakingDoorGuard.delete(key);
-    return;
-  }
-
   const half = brokenBlockPermutation.getState("cc:half");
   const siblingLoc = {
     x: block.location.x,
@@ -106,21 +95,19 @@ world.afterEvents.playerBreakBlock.subscribe((event) => {
     z: block.location.z
   };
 
-  const siblingKey = `${siblingLoc.x},${siblingLoc.y},${siblingLoc.z}`;
-  breakingDoorGuard.add(siblingKey);
-
+  // setBlockType does not fire playerBreakBlock, so removing the sibling cannot recurse into this handler.
   try {
     const sibling = dimension.getBlock(siblingLoc);
     if (sibling && getShapeId(sibling.typeId) === "cc:copycat_door") {
-      sibling.setPermutation(sibling.permutation.withState("cc:half", "lower")); // avoid recursion
       dimension.setBlockType(siblingLoc, "minecraft:air");
     }
   } catch {}
 
-  // If upper half was broken in Survival, spawn the door drop
+  // The upper half has an empty loot table (see the door's permutations), so the single door drop
+  // comes from the loot table on a lower break, or from here on an upper break.
   if (half === "upper") {
     try {
-      if (!player?.getGameMode || player.getGameMode() !== "creative") {
+      if (!isCreative(player)) {
         dimension.spawnItem(new ItemStack("cc:copycat_door", 1), {
           x: block.location.x + 0.5,
           y: block.location.y + 0.5,
