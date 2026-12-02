@@ -1,0 +1,33 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "cc:copycat_chain"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"I",
+			"#",
+			"I"
+		],
+		"key": {
+			"#": {
+				"item": "cc:copycat_block"
+			},
+			"I": {
+				"item": "minecraft:iron_nugget"
+			}
+		},
+		"unlock": [
+			{
+				"item": "cc:copycat_block"
+			}
+		],
+		"result": {
+			"item": "cc:copycat_chain",
+			"count": 3
+		}
+	}
+}

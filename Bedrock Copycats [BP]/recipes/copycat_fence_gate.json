@@ -1,0 +1,32 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "cc:copycat_fence_gate"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"S#S",
+			"S#S"
+		],
+		"key": {
+			"#": {
+				"item": "cc:copycat_block"
+			},
+			"S": {
+				"item": "minecraft:stick"
+			}
+		},
+		"unlock": [
+			{
+				"item": "cc:copycat_block"
+			}
+		],
+		"result": {
+			"item": "cc:copycat_fence_gate",
+			"count": 1
+		}
+	}
+}

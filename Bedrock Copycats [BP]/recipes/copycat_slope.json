@@ -1,0 +1,29 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "cc:copycat_slope"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"## ",
+			"#  "
+		],
+		"key": {
+			"#": {
+				"item": "cc:copycat_block"
+			}
+		},
+		"unlock": [
+			{
+				"item": "cc:copycat_block"
+			}
+		],
+		"result": {
+			"item": "cc:copycat_slope",
+			"count": 3
+		}
+	}
+}
