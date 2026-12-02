@@ -6,9 +6,6 @@
 	"texture_data": {
 		"copycat_base": {
 			"textures": "textures/blocks/copycat_base.png"
-		},
-		"copycat_table": {
-			"textures": "textures/blocks/iron_block"
 		}
 	}
 }

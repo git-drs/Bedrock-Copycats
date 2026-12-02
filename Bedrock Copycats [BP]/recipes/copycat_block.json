@@ -1,0 +1,30 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "cc:copycat_block"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			" C ",
+			"C C",
+			" C "
+		],
+		"key": {
+			"C": {
+				"item": "minecraft:copper_ingot"
+			}
+		},
+		"unlock": [
+			{
+				"item": "minecraft:copper_ingot"
+			}
+		],
+		"result": {
+			"item": "cc:copycat_block",
+			"count": 4
+		}
+	}
+}

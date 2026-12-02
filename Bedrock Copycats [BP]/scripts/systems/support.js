@@ -44,7 +44,6 @@ function copycatFace(nb, shape, face, kind) {
     case "cc:copycat_slab":
     case "cc:copycat_stair": return (face === "up" && half === "top") || (face === "down" && half !== "top");
     case "cc:copycat_layer": return face === "down" || (face === "up" && s["cc:height"] === 8);
-    case "cc:copycat_table": return face === "up";
     case "cc:copycat_door": return kind === "door" && face === "up" && s["cc:half"] === "lower";
     default:
       if (kind === "center" && (face === "up" || face === "down") && COPYCAT_CENTER.has(shape)) {

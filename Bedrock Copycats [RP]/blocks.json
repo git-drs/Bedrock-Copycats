@@ -1584,6 +1584,9 @@
 	"cc:copycat_chain__wood_3": {
 		"sound": "wood"
 	},
+	"cc:copycat_crafter": {
+		"sound": "copper"
+	},
 	"cc:copycat_door": {
 		"sound": "copper"
 	},
@@ -4751,9 +4754,6 @@
 	},
 	"cc:copycat_step__wood_3": {
 		"sound": "wood"
-	},
-	"cc:copycat_table": {
-		"sound": "copper"
 	},
 	"cc:copycat_trapdoor": {
 		"sound": "copper"

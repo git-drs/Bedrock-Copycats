@@ -1753,6 +1753,6 @@
 		"Bedrock Copycats [BP]/loot_tables/blocks/copycat_slope.json": "b06353647d0a4b80bd8144c3b40a5b92683d19a37495fe095634e62bdba16f54",
 		"Bedrock Copycats [BP]/loot_tables/blocks/copycat_stair.json": "ca7bb402e257271ead79c400d71fb9d83e3f7d4873eec2aefd134119e9df2788",
 		"Bedrock Copycats [BP]/loot_tables/blocks/copycat_trapdoor.json": "089228fa9d521b9cf6037a2f7852195e4c5cc340c9cfe33930ddd1d97cfe4e35",
-		"Bedrock Copycats [BP]/scripts/generated/registry.js": "6f0a121a3e27bcbfed558127cbecad9f9167c3aa103980d2336d5cbf995bcdd0"
+		"Bedrock Copycats [BP]/scripts/generated/registry.js": "c84aca768e159f6229970c38c070228fa632622adaf834df413ca67b08b4bb3d"
 	}
 }
